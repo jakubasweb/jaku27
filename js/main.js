@@ -10,9 +10,11 @@
   var header = $('.site-header');
   var toggle = $('.nav-toggle');
   var nav = $('#menu');
+  var toTop = $('#to-top');
 
   function onScroll() {
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
+    if (toTop) toTop.classList.toggle('is-visible', window.scrollY > 600);
   }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
