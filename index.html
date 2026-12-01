@@ -33,56 +33,221 @@
   <link rel="stylesheet" href="css/style.css">
 
   <script type="application/ld+json">
-  {
+{
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "LocalBusiness",
-        "@id": "https://www.example.pl/#biznes",
-        "name": "Jaku – Dekoracje balonowe",
-        "description": "Dekoracje z balonów na chrzciny, komunie, urodziny i inne okolicznościowe wydarzenia w Tarnobrzegu i okolicach.",
-        "url": "https://www.example.pl/",
-        "image": "https://www.example.pl/img/web/og-image.jpg",
-        "logo": "https://www.example.pl/img/web/logo-192.png",
-        "telephone": "+48667285016",
-        "email": "jaku@kontakt.pl",
-        "founder": { "@type": "Person", "name": "Ewa Jakubas" },
-        "priceRange": "od 80 zł",
-        "address": { "@type": "PostalAddress", "addressLocality": "Tarnobrzeg", "addressRegion": "podkarpackie", "addressCountry": "PL" },
-        "areaServed": [
-          { "@type": "City", "name": "Tarnobrzeg" },
-          { "@type": "City", "name": "Nowa Dęba" },
-          { "@type": "City", "name": "Stalowa Wola" },
-          { "@type": "City", "name": "Sandomierz" },
-          { "@type": "City", "name": "Mielec" }
-        ],
-        "makesOffer": [
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Girlanda balonowa" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 450, "priceCurrency": "PLN" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Łuk balonowy" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 350, "priceCurrency": "PLN" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ścianka okolicznościowa z balonów" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 650, "priceCurrency": "PLN" } }
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://www.example.pl/#strona",
-        "url": "https://www.example.pl/",
-        "name": "Jaku – Dekoracje balonowe",
-        "inLanguage": "pl-PL"
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "Jak daleko od Tarnobrzegu dojeżdżasz?", "acceptedAnswer": { "@type": "Answer", "text": "Dekoruję w Tarnobrzegu i okolicznych miejscowościach, m.in. w Nowej Dębie, Stalowej Woli, Sandomierzu i Mielcu. Koszt dojazdu poza Tarnobrzeg ustalam indywidualnie przy wycenie." } },
-          { "@type": "Question", "name": "Z jakim wyprzedzeniem warto zarezerwować termin?", "acceptedAnswer": { "@type": "Answer", "text": "Najlepiej 3–4 tygodnie wcześniej. W sezonie komunijnym i w weekendy z dużą liczbą imprez warto napisać jeszcze wcześniej. Zapytania na ostatnią chwilę również warto wysłać – jeśli termin jest wolny, chętnie pomogę." } },
-          { "@type": "Question", "name": "Ile kosztuje dekoracja z balonów?", "acceptedAnswer": { "@type": "Answer", "text": "Ceny zaczynają się od 80 zł za bukiet z helem, a girlanda balonowa kosztuje od 450 zł. Ostateczną cenę ustalam po poznaniu daty, miejsca, kolorystyki i inspiracji – wycena jest bezpłatna." } },
-          { "@type": "Question", "name": "Czy dekoracja wytrzyma całą imprezę?", "acceptedAnswer": { "@type": "Answer", "text": "Tak. Girlandy, łuki i ścianki z balonów lateksowych zachowują wygląd przez całą imprezę, a zwykle także przez kolejne dni. Balony lateksowe z helem unoszą się kilkanaście godzin, a foliowe znacznie dłużej." } },
-          { "@type": "Question", "name": "Czy dekorację montujesz i demontujesz?", "acceptedAnswer": { "@type": "Answer", "text": "Tak. Dekorację montuję na miejscu w dniu imprezy lub dzień wcześniej, a po wydarzeniu na życzenie ją demontuję." } },
-          { "@type": "Question", "name": "Czy mogę wybrać kolory i motyw?", "acceptedAnswer": { "@type": "Answer", "text": "Oczywiście. Dobieram kolory do okazji, wnętrza i Twoich pomysłów. W formularzu możesz dodać zdjęcie inspiracji z Pinteresta lub Instagrama." } },
-          { "@type": "Question", "name": "Jak zarezerwować termin?", "acceptedAnswer": { "@type": "Answer", "text": "Po akceptacji wyceny potwierdzamy termin zadatkiem. Jego wysokość i zasady ustalamy indywidualnie przed rezerwacją." } }
-        ]
-      }
+        {
+            "@type": "LocalBusiness",
+            "@id": "https://www.example.pl/#biznes",
+            "name": "Jaku – Dekoracje balonowe",
+            "description": "Dekoracje z balonów na chrzciny, komunie, urodziny i inne okazje w Tarnobrzegu i okolicach. Girlandy, ścianki, łuki i bukiety z helem. Bezpłatna wycena w 24 godziny.",
+            "url": "https://www.example.pl/",
+            "image": "https://www.example.pl/img/web/og-image.jpg",
+            "logo": "https://www.example.pl/img/web/logo-192.png",
+            "telephone": "+48667285016",
+            "email": "jaku@kontakt.pl",
+            "founder": {
+                "@type": "Person",
+                "name": "Ewa Jakubas"
+            },
+            "priceRange": "od 80 zł",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Tarnobrzeg",
+                "addressRegion": "podkarpackie",
+                "addressCountry": "PL"
+            },
+            "areaServed": [
+                {
+                    "@type": "City",
+                    "name": "Tarnobrzeg"
+                },
+                {
+                    "@type": "City",
+                    "name": "Nowa Dęba"
+                },
+                {
+                    "@type": "City",
+                    "name": "Stalowa Wola"
+                },
+                {
+                    "@type": "City",
+                    "name": "Sandomierz"
+                },
+                {
+                    "@type": "City",
+                    "name": "Baranów Sandomierski"
+                },
+                {
+                    "@type": "City",
+                    "name": "Gorzyce"
+                },
+                {
+                    "@type": "City",
+                    "name": "Grębów"
+                },
+                {
+                    "@type": "City",
+                    "name": "Nisko"
+                },
+                {
+                    "@type": "City",
+                    "name": "Mielec"
+                },
+                {
+                    "@type": "City",
+                    "name": "Radomyśl nad Sanem"
+                },
+                {
+                    "@type": "City",
+                    "name": "Zaklików"
+                }
+            ],
+            "makesOffer": [
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Bukiet z helem"
+                    },
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": 80,
+                        "priceCurrency": "PLN"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Girlanda z balonów"
+                    },
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": 450,
+                        "priceCurrency": "PLN"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Łuk balonowy"
+                    },
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": 350,
+                        "priceCurrency": "PLN"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Cyfra lub słup balonowy"
+                    },
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": 150,
+                        "priceCurrency": "PLN"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Ścianka okolicznościowa"
+                    },
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": 650,
+                        "priceCurrency": "PLN"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Pełna oprawa sali"
+                    },
+                    "priceSpecification": {
+                        "@type": "PriceSpecification",
+                        "minPrice": 1200,
+                        "priceCurrency": "PLN"
+                    }
+                }
+            ]
+        },
+        {
+            "@type": "WebSite",
+            "@id": "https://www.example.pl/#strona",
+            "url": "https://www.example.pl/",
+            "name": "Jaku – Dekoracje balonowe",
+            "inLanguage": "pl-PL"
+        },
+        {
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "Jak daleko od Tarnobrzegu dojeżdżasz?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Dekoruję w Tarnobrzegu i okolicznych miejscowościach, m.in. w Nowej Dębie, Stalowej Woli, Sandomierzu i Mielcu. Koszt dojazdu poza Tarnobrzeg ustalam indywidualnie przy wycenie."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Z jakim wyprzedzeniem warto zarezerwować termin?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Najlepiej 3–4 tygodnie wcześniej. W sezonie komunijnym i w weekendy z dużą liczbą imprez warto napisać jeszcze wcześniej. Zapytania na ostatnią chwilę również warto wysłać – jeśli termin jest wolny, chętnie pomogę."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Ile kosztuje dekoracja z balonów?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Ceny zaczynają się od 80 zł za bukiet z helem, a girlanda balonowa kosztuje od 450 zł. Ostateczną cenę ustalam po poznaniu daty, miejsca, kolorystyki i inspiracji – wycena jest bezpłatna."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Czy dekoracja wytrzyma całą imprezę?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Tak. Girlandy, łuki i ścianki z balonów lateksowych zachowują wygląd przez całą imprezę, a zwykle także przez kolejne dni. Balony lateksowe z helem unoszą się kilkanaście godzin, a foliowe znacznie dłużej."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Czy dekorację montujesz i demontujesz?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Tak. Dekorację montuję na miejscu w dniu imprezy lub dzień wcześniej, a po wydarzeniu na życzenie ją demontuję."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Czy mogę wybrać kolory i motyw?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Oczywiście. Dobieram kolory do okazji, wnętrza i Twoich pomysłów. W formularzu możesz dodać zdjęcie inspiracji z Pinteresta lub Instagrama."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Jak zarezerwować termin?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Po akceptacji wyceny potwierdzamy termin zadatkiem. Jego wysokość i zasady ustalamy indywidualnie przed rezerwacją."
+                    }
+                }
+            ]
+        }
     ]
-  }
+}
   </script>
 </head>
 <body id="top">
@@ -318,7 +483,7 @@
           </li>
           <li class="price price--featured">
             <span class="price__badge">Polecana</span>
-            <span class="price__icon"><svg class="icon" aria-hidden="true" focusable="false">            <use href="img/icons.svg#i-garland"/></svg></span>
+            <span class="price__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#i-garland"/></svg></span>
             <h3>Girlanda z balonów</h3>
             <p class="price__amount"><small>od</small><strong>450 zł</strong></p>
             <ul class="price__list">
@@ -476,7 +641,17 @@
                   <svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#i-pin"/></svg>
                   <input class="input" type="text" id="f-lokalizacja" name="lokalizacja" list="miejscowosci" maxlength="120" autocomplete="off" placeholder="np. Tarnobrzeg, sala Fantazja" required aria-describedby="err-lokalizacja">
                   <datalist id="miejscowosci">
-                    <option value="Tarnobrzeg"></option><option value="Nowa Dęba"></option><option value="Stalowa Wola"></option><option value="Sandomierz"></option><option value="Baranów Sandomierski"></option><option value="Gorzyce"></option><option value="Grębów"></option><option value="Nisko"></option><option value="Mielec"></option><option value="Zaklików"></option><option value="Radomyśl nad Sanem"></option>
+                    <option value="Tarnobrzeg"></option>
+                    <option value="Nowa Dęba"></option>
+                    <option value="Stalowa Wola"></option>
+                    <option value="Sandomierz"></option>
+                    <option value="Baranów Sandomierski"></option>
+                    <option value="Gorzyce"></option>
+                    <option value="Grębów"></option>
+                    <option value="Nisko"></option>
+                    <option value="Mielec"></option>
+                    <option value="Radomyśl nad Sanem"></option>
+                    <option value="Zaklików"></option>
                   </datalist>
                 </div>
                 <p class="error" id="err-lokalizacja">Podaj miejsce imprezy.</p>
@@ -583,7 +758,16 @@
         </header>
         <ul class="area">
           <li><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#i-pin"/></svg>Tarnobrzeg</li>
-          <li>Nowa Dęba</li><li>Stalowa Wola</li><li>Sandomierz</li><li>Baranów Sandomierski</li><li>Gorzyce</li><li>Grębów</li><li>Nisko</li><li>Mielec</li><li>Radomyśl nad Sanem</li><li>Zaklików</li>
+          <li>Nowa Dęba</li>
+          <li>Stalowa Wola</li>
+          <li>Sandomierz</li>
+          <li>Baranów Sandomierski</li>
+          <li>Gorzyce</li>
+          <li>Grębów</li>
+          <li>Nisko</li>
+          <li>Mielec</li>
+          <li>Radomyśl nad Sanem</li>
+          <li>Zaklików</li>
         </ul>
         <p class="area__note">Twojej miejscowości nie ma na liście? <a href="#wycena">Napisz do mnie</a> – sprawdzę, czy mogę dojechać.</p>
       </div>

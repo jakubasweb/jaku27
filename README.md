@@ -10,14 +10,50 @@ Cała zawartość tego katalogu **z wyjątkiem** `img/gallery/` i `img/pagedesig
 index.html, polityka-prywatnosci.html, regulamin.html, 404.html
 send.php, .htaccess, robots.txt, sitemap.xml, site.webmanifest, favicon.ico
 css/  js/  fonts/  img/icons.svg  img/web/
+admin/  cms/  data/content.seed.json  data/.htaccess      (panel CMS – patrz niżej)
 ```
+
+## Panel CMS (`/admin/`)
+
+Prosty panel w PHP (bez bazy danych i bibliotek): klientka loguje się, edytuje teksty, cennik, FAQ, listę miejscowości i galerię (wgrywanie zdjęć), a po kliknięciu „Zapisz i opublikuj” program generuje statyczny `index.html`. Publiczna strona nadal jest zwykłym plikiem HTML.
+
+**Jak to działa**
+
+- `cms/template.html` – szablon strony (składnia opisana na górze `cms/render.php`). **Zmiany układu/HTML robisz tutaj, nie w `index.html`** – ten plik jest generowany.
+- `data/content.json` – żywa treść strony (powstaje na serwerze z wzorca `data/content.seed.json`; nie jest w repozytorium).
+- `cms/schema.php` – opis pól widocznych w panelu (dodanie pola = wpis w schemacie + znacznik w szablonie).
+- `data/backups/` – ostatnie 30 wersji treści (przywracanie w panelu, zakładka „Konto i kopie”).
+- Zdjęcia dodane w panelu trafiają do `img/web/gallery/` jako `u*-sm.webp` i `u*-lg.webp` (ponownie kodowane do WebP, z korektą obrotu EXIF).
+
+**Pierwsze uruchomienie (przez SSH, w katalogu strony)**
+
+```
+php cms/cli.php status                 # sprawdza GD/WebP, katalog danych
+php cms/cli.php user:set ewa           # ustawia login i hasło (min. 12 znaków)
+php cms/cli.php totp:enable            # opcjonalnie: kod z aplikacji (zalecane); pokazuje klucz do wpisania w aplikacji
+```
+
+Nie ma instalatora w przeglądarce ani „odzyskiwania hasła” – to celowe (brak możliwości przejęcia panelu z zewnątrz). Reset hasła = ponowne `user:set`.
+
+**Zalecenia dla hostingu**
+
+1. Katalog `data/` najlepiej przenieść **poza** `public_html` i wskazać go w `cms/config.local.php` (plik nie trafia do repozytorium):
+   ```php
+   <?php define('CMS_DATA', '/home/UZYTKOWNIK/jaku_data');
+   ```
+   Skopiuj tam `content.seed.json`. Jeśli zostaje w webroot, chroni go `data/.htaccess` (`Require all denied`) – sprawdź, że `https://twojadomena.pl/data/auth.json` zwraca 403/404.
+2. PHP 8.1+ z rozszerzeniami `gd` (z WebP), `mbstring`, `fileinfo`, najlepiej `exif`.
+3. **Wdrażanie zmian z repozytorium:** nie nadpisuj `data/`, `img/web/gallery/u*` ani `index.html` na serwerze bez potrzeby – zawierają treści edytowane przez klientkę. Po zmianie `cms/template.html` uruchom `php cms/cli.php render`.
+4. Logi logowań i zapisów: `data/logs/admin.log`. Blokada: 5 nieudanych prób z jednego IP = 15 min przerwy.
+
+**Zabezpieczenia:** hasła `password_hash`, limit prób logowania, opcjonalne TOTP, sesja `HttpOnly`/`Secure`/`SameSite=Strict` z limitem bezczynności 30 min, tokeny CSRF + kontrola `Origin`, ścisłe CSP dla panelu, wyłącznie tekst (HTML jest zawsze escapowany), zdjęcia ponownie kodowane do WebP, katalog zdjęć bez wykonywania skryptów, kopie zapasowe przy każdym zapisie.
 
 ## Do zrobienia przed publikacją
 
-1. **Domena** – zamień `https://www.example.pl` na swój adres we wszystkich plikach: `index.html` (canonical, Open Graph, JSON-LD), `polityka-prywatnosci.html`, `regulamin.html`, `sitemap.xml`, `robots.txt`.
+1. **Domena** – zamień `https://www.example.pl` na swój adres: w `data/content.seed.json` (pole `site.url` – używane w canonical, Open Graph i JSON-LD generowanych w `index.html`; jeśli panel już działa, popraw też `data/content.json`), a także w `polityka-prywatnosci.html`, `regulamin.html`, `sitemap.xml`, `robots.txt`. Potem `php cms/cli.php render`.
 2. **Formularz** – `send.php` wysyła maile przez `mail()` na `jaku@kontakt.pl` (stała `MAIL_TO` na górze pliku). Hosting musi obsługiwać PHP 7.4+. Po wdrożeniu wyślij testowe zapytanie ze zdjęciem.
 3. **HTTPS** – włącz certyfikat SSL; `.htaccess` przekierowuje wtedy ruch na HTTPS (wymaga Apache + mod_rewrite). Na nginx przenieś reguły ręcznie.
-4. **Treści do weryfikacji** – ceny „od”, godziny odpowiedzi (24 h), zasady zadatku/dojazdu/montażu, lista miejscowości i odpowiedzi FAQ to propozycje; dopasuj je do swojej oferty (ceny występują w `index.html` w cenniku, FAQ i JSON-LD).
+4. **Treści do weryfikacji** – ceny „od”, godziny odpowiedzi (24 h), zasady zadatku/dojazdu/montażu, lista miejscowości i odpowiedzi FAQ to propozycje; dopasuj je do swojej oferty (większość edytujesz w panelu `/admin/`; ceny trafiają też do JSON-LD).
 5. **Dokumenty prawne** – `polityka-prywatnosci.html` i `regulamin.html` to wzorce przygotowane bez danych firmowych. Jeśli prowadzisz działalność gospodarczą, uzupełnij dane identyfikacyjne wymagane przepisami (nazwa firmy, adres, NIP) i najlepiej poproś o weryfikację prawnika.
 6. **Zdjęcie w hero** (`img/pagedesign/hero-bg.jpg`) – upewnij się, że masz prawa do jego użycia.
 7. **Statystyki / marketing** – strona nie używa zewnętrznych skryptów. Jeśli dodasz np. Google Analytics, wstaw go jako `<script type="text/plain" data-consent="analytics" src="…"></script>` (uruchomi się dopiero po zgodzie z banera) i dopisz domeny do nagłówka `Content-Security-Policy` w `.htaccess`.
@@ -33,9 +69,14 @@ php -d extension_dir="$((Split-Path (Get-Command php).Source))\ext" -d extension
 
 Otwórz `http://localhost:8000` i wyślij formularz. Na `localhost` `send.php` nie wysyła maila, tylko zapisuje wiadomość w folderze `_outbox/`: plik `.eml` (otwiera się w Outlooku/Thunderbirdzie razem z załącznikiem), `.txt` z treścią i zdjęcie inspiracji. Na serwerze z prawdziwą domeną wysyła zwykły e-mail (przełącznik `SAVE_TO_FILE` na górze `send.php`). Folder `_outbox/` nie wgrywaj na serwer.
 
+Panel CMS testujesz lokalnie tym samym serwerem (dodaj `-d extension=gd -d extension=exif`): najpierw `php <te same -d> cms\cli.php user:set test`, potem `http://localhost:8000/admin/`. Lokalne zapisy zmieniają `index.html`, `data/content.json` i `img/web/gallery/u*` – nie commituj ich (pliki `data/` i `u*` są w `.gitignore`; `index.html` przywróć przez `git checkout index.html`).
+
 ## Struktura
 
 - `css/style.css` – style (czcionki Nunito i Lora hostowane lokalnie w `fonts/`)
 - `js/main.js` – menu, galeria z lightboxem, walidacja i wysyłka formularza, baner cookies
 - `img/web/` – zdjęcia WebP w dwóch rozmiarach (`-sm` miniatury, `-lg` powiększenia), hero, logo, ikony, `og-image.jpg`
 - `img/icons.svg` – sprite ikon SVG
+- `admin/` – panel CMS (`index.php`, `admin.css`, `admin.js`)
+- `cms/` – logika CMS (`core.php` logowanie/sesje, `content.php` zapis i kopie, `render.php` generator, `images.php` zdjęcia, `schema.php` pola panelu, `template.html` szablon strony, `cli.php` polecenia administratora)
+- `data/content.seed.json` – wzorzec treści strony

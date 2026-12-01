@@ -22,6 +22,11 @@ ErrorDocument 404 /404.html
   Require all denied
 </FilesMatch>
 
+# Pliki techniczne nie są publiczne (treści i konfiguracja CMS leżą w data/ i cms/ – tam także Require all denied)
+<FilesMatch "\.(log|tmp|bak|json|md)$">
+  Require all denied
+</FilesMatch>
+
 <IfModule mod_mime.c>
   AddType image/webp .webp
   AddType font/woff2 .woff2

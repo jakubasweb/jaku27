@@ -16,6 +16,18 @@ desktop.ini
 .env
 .env.*
 php.ini
+cms/config.local.php
+
+# Dane CMS tworzone na serwerze (treść, hasło, sesje, kopie, logi) – w repozytorium jest tylko wzorzec data/content.seed.json
+data/content.json
+data/auth.json
+data/backups/
+data/sessions/
+data/ratelimit/
+data/logs/
+
+# Zdjęcia wgrane przez panel (żyją tylko na serwerze; stare pliki g*.webp są w repozytorium)
+img/web/gallery/u*.webp
 
 # Logi i kopie zapasowe
 *.log
