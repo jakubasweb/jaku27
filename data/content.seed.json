@@ -1,6 +1,6 @@
 {
   "site": {
-    "url": "https://www.example.pl",
+    "url": "https://jakudekoracje.pl",
     "name": "Jaku – Dekoracje balonowe",
     "owner": "Ewa Jakubas",
     "locality": "Tarnobrzeg",
@@ -14,7 +14,7 @@
   },
   "contact": {
     "phone": "667 285 016",
-    "email": "jaku@kontakt.pl",
+    "email": "kontakt@jakudekoracje.pl",
     "area": "Tarnobrzeg i okolice"
   },
   "hero": {

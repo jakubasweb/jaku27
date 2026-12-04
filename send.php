@@ -7,7 +7,7 @@
  */
 declare(strict_types=1);
 
-const MAIL_TO    = 'jaku@kontakt.pl';
+const MAIL_TO    = 'kontakt@jakudekoracje.pl';
 const SITE_NAME  = 'Jaku – Dekoracje balonowe';
 const MAX_FILE   = 8 * 1024 * 1024; // 8 MB (formularz zmniejsza zdjęcia automatycznie)
 const MIN_SECS   = 3;               // minimalny czas wypełniania (ochrona przed botami)

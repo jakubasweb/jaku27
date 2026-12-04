@@ -50,8 +50,8 @@ Nie ma instalatora w przeglądarce ani „odzyskiwania hasła” – to celowe (
 
 ## Do zrobienia przed publikacją
 
-1. **Domena** – zamień `https://www.example.pl` na swój adres: w `data/content.seed.json` (pole `site.url` – używane w canonical, Open Graph i JSON-LD generowanych w `index.html`; jeśli panel już działa, popraw też `data/content.json`), a także w `polityka-prywatnosci.html`, `regulamin.html`, `sitemap.xml`, `robots.txt`. Potem `php cms/cli.php render`.
-2. **Formularz** – `send.php` wysyła maile przez `mail()` na `jaku@kontakt.pl` (stała `MAIL_TO` na górze pliku). Hosting musi obsługiwać PHP 7.4+. Po wdrożeniu wyślij testowe zapytanie ze zdjęciem.
+1. **Domena** – adres `https://jakudekoracje.pl` (zamień go tylko przy zmianie domeny): w `data/content.seed.json` (pole `site.url` – używane w canonical, Open Graph i JSON-LD generowanych w `index.html`; jeśli panel już działa, popraw też `data/content.json`), a także w `polityka-prywatnosci.html`, `regulamin.html`, `sitemap.xml`, `robots.txt`. Potem `php cms/cli.php render`.
+2. **Formularz** – `send.php` wysyła maile przez `mail()` na `kontakt@jakudekoracje.pl` (stała `MAIL_TO` na górze pliku). Hosting musi obsługiwać PHP 7.4+. Po wdrożeniu wyślij testowe zapytanie ze zdjęciem.
 3. **HTTPS** – włącz certyfikat SSL; `.htaccess` przekierowuje wtedy ruch na HTTPS (wymaga Apache + mod_rewrite). Na nginx przenieś reguły ręcznie.
 4. **Treści do weryfikacji** – ceny „od”, godziny odpowiedzi (24 h), zasady zadatku/dojazdu/montażu, lista miejscowości i odpowiedzi FAQ to propozycje; dopasuj je do swojej oferty (większość edytujesz w panelu `/admin/`; ceny trafiają też do JSON-LD).
 5. **Dokumenty prawne** – `polityka-prywatnosci.html` i `regulamin.html` to wzorce przygotowane bez danych firmowych. Jeśli prowadzisz działalność gospodarczą, uzupełnij dane identyfikacyjne wymagane przepisami (nazwa firmy, adres, NIP) i najlepiej poproś o weryfikację prawnika.

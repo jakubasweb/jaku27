@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /send.php
 
-Sitemap: https://www.example.pl/sitemap.xml
+Sitemap: https://jakudekoracje.pl/sitemap.xml
