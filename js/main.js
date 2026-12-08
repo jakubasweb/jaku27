@@ -168,7 +168,9 @@
     var dateInput = $('#f-data');
     var unknownDate = $('#f-data-nieznana');
     var MAX_FILE = 15 * 1024 * 1024;
+    var MAX_FILES = 5;
     var FILE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+    var photosWord = function (n) { return n === 1 ? 'zdjęcie' : (n < 5 ? 'zdjęcia' : 'zdjęć'); };
     var dzIconHTML = dzIcon.innerHTML;
     var dzSubText = dzSub.textContent;
     var previewURL = null;
@@ -203,7 +205,11 @@
       'f-data': function (f) { return f.disabled || (f.value !== '' && (!f.min || f.value >= f.min)); },
       'f-lokalizacja': function (f) { return f.value.trim().length >= 2; },
       'f-link': function (f) { return f.value.trim() === '' || /^https?:\/\/\S+\.\S+/i.test(f.value.trim()); },
-      'f-plik': function (f) { return !f.files.length || (FILE_TYPES.indexOf(f.files[0].type) > -1 && f.files[0].size <= MAX_FILE); },
+      'f-plik': function (f) {
+        return !f.files.length || (f.files.length <= MAX_FILES && Array.prototype.every.call(f.files, function (x) {
+          return FILE_TYPES.indexOf(x.type) > -1 && x.size <= MAX_FILE;
+        }));
+      },
       'f-zgoda': function (f) { return f.checked; }
     };
 
@@ -225,23 +231,25 @@
       if (previewURL) { URL.revokeObjectURL(previewURL); previewURL = null; }
       dz.classList.remove('has-file');
       dzIcon.innerHTML = dzIconHTML;
-      dzTitle.textContent = 'Dodaj zdjęcie lub przeciągnij je tutaj';
+      dzTitle.textContent = 'Dodaj zdjęcia lub przeciągnij je tutaj';
       dzSub.textContent = dzSubText;
       setError(fileInput, false);
     };
     fileInput.addEventListener('change', function () {
       if (!fileInput.files.length) { resetFile(); return; }
-      var file = fileInput.files[0];
+      var files = Array.prototype.slice.call(fileInput.files);
       if (!validateField(fileInput)) { fileInput.value = ''; if (previewURL) { URL.revokeObjectURL(previewURL); previewURL = null; } dz.classList.remove('has-file'); return; }
       if (previewURL) URL.revokeObjectURL(previewURL);
-      previewURL = URL.createObjectURL(file);
+      previewURL = URL.createObjectURL(files[0]);
       dzIcon.textContent = '';
       var im = new Image();
       im.alt = '';
       im.src = previewURL;
       dzIcon.appendChild(im);
-      dzTitle.textContent = file.name;
-      dzSub.textContent = (file.size / 1048576).toFixed(1).replace('.', ',') + ' MB – gotowe do wysłania';
+      var n = files.length;
+      var totalMB = files.reduce(function (sum, f) { return sum + f.size; }, 0) / 1048576;
+      dzTitle.textContent = n === 1 ? files[0].name : 'Wybrano ' + n + ' ' + photosWord(n);
+      dzSub.textContent = totalMB.toFixed(1).replace('.', ',') + ' MB – gotowe do wysłania';
       dz.classList.add('has-file');
     });
     $('#dz-clear').addEventListener('click', function (e) { e.preventDefault(); resetFile(); fileInput.focus(); });
@@ -290,10 +298,15 @@
 
       setBusy(true);
       var fd = new FormData(form);
-      var file = fileInput.files[0];
-      var prepare = file ? shrinkImage(file).then(function (blob) {
-        if (blob.size > 8 * 1048576) throw new Error('size');
-        fd.set('inspiracja_plik', blob, blob === file ? file.name : 'inspiracja.jpg');
+      var files = Array.prototype.slice.call(fileInput.files);
+      var prepare = files.length ? Promise.all(files.map(function (file) {
+        return shrinkImage(file).then(function (blob) {
+          if (blob.size > 8 * 1048576) throw new Error('size');
+          return { blob: blob, name: blob === file ? file.name : 'inspiracja.jpg' };
+        });
+      })).then(function (items) {
+        fd.delete('inspiracja_plik[]');
+        items.forEach(function (it) { fd.append('inspiracja_plik[]', it.blob, it.name); });
       }) : Promise.resolve();
 
       prepare.then(function () {

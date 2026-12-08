@@ -121,10 +121,28 @@ if ($errors) {
     respond(false, 'Sprawdź poprawność pól: ' . implode(', ', $errors) . '.', 422);
 }
 
-// Załącznik (zdjęcie inspiracji)
-$attachment = null;
-if (isset($_FILES['inspiracja_plik']) && $_FILES['inspiracja_plik']['error'] !== UPLOAD_ERR_NO_FILE) {
-    $f = $_FILES['inspiracja_plik'];
+// Załączniki (zdjęcia inspiracji, maks. 5)
+function normalizeUploads(array $f): array
+{
+    if (!is_array($f['error'])) {
+        return [$f];
+    }
+    $out = [];
+    foreach ($f['error'] as $i => $err) {
+        $out[] = ['error' => $err, 'size' => $f['size'][$i], 'tmp_name' => $f['tmp_name'][$i]];
+    }
+    return $out;
+}
+
+$uploads = isset($_FILES['inspiracja_plik'])
+    ? array_values(array_filter(normalizeUploads($_FILES['inspiracja_plik']), static fn($f) => $f['error'] !== UPLOAD_ERR_NO_FILE))
+    : [];
+if (count($uploads) > 5) {
+    respond(false, 'Można dodać maksymalnie 5 zdjęć.', 422);
+}
+
+$attachments = [];
+foreach ($uploads as $i => $f) {
     if ($f['error'] !== UPLOAD_ERR_OK || $f['size'] > MAX_FILE || !is_uploaded_file($f['tmp_name'])) {
         respond(false, 'Nie udało się przesłać zdjęcia (maks. 8 MB). Wyślij je w odpowiedzi na maila.', 422);
     }
@@ -134,7 +152,7 @@ if (isset($_FILES['inspiracja_plik']) && $_FILES['inspiracja_plik']['error'] !==
     if ($ext === null || @getimagesize($f['tmp_name']) === false) {
         respond(false, 'Dozwolone formaty zdjęcia: JPG, PNG, WebP.', 422);
     }
-    $attachment = ['mime' => $mime, 'name' => 'inspiracja.' . $ext, 'data' => file_get_contents($f['tmp_name'])];
+    $attachments[] = ['mime' => $mime, 'name' => 'inspiracja-' . ($i + 1) . '.' . $ext, 'data' => file_get_contents($f['tmp_name'])];
 }
 
 // Treść wiadomości
@@ -150,7 +168,7 @@ $lines = [
     'Dekoracje:   ' . ($dekoracje ? implode(', ', $dekoracje) : '—'),
     'Kolory:      ' . ($kolory !== '' ? $kolory : '—'),
     'Inspiracja:  ' . ($link !== '' ? $link : '—'),
-    'Zdjęcie:     ' . ($attachment ? 'w załączniku' : 'brak'),
+    'Zdjęcia:     ' . ($attachments ? 'w załączniku (' . count($attachments) . ')' : 'brak'),
     str_repeat('-', 48),
     'Zgoda na przetwarzanie danych w celu wyceny: TAK (' . date('d.m.Y H:i') . ')',
 ];
@@ -167,17 +185,19 @@ $headers = [
     'MIME-Version: 1.0',
 ];
 
-if ($attachment) {
+if ($attachments) {
     $boundary = 'b_' . bin2hex(random_bytes(12));
     $headers[] = 'Content-Type: multipart/mixed; boundary="' . $boundary . '"';
     $message  = '--' . $boundary . "\r\n";
     $message .= "Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n";
     $message .= chunk_split(base64_encode($body)) . "\r\n";
-    $message .= '--' . $boundary . "\r\n";
-    $message .= 'Content-Type: ' . $attachment['mime'] . '; name="' . $attachment['name'] . "\"\r\n";
-    $message .= "Content-Transfer-Encoding: base64\r\n";
-    $message .= 'Content-Disposition: attachment; filename="' . $attachment['name'] . "\"\r\n\r\n";
-    $message .= chunk_split(base64_encode($attachment['data'])) . "\r\n";
+    foreach ($attachments as $attachment) {
+        $message .= '--' . $boundary . "\r\n";
+        $message .= 'Content-Type: ' . $attachment['mime'] . '; name="' . $attachment['name'] . "\"\r\n";
+        $message .= "Content-Transfer-Encoding: base64\r\n";
+        $message .= 'Content-Disposition: attachment; filename="' . $attachment['name'] . "\"\r\n\r\n";
+        $message .= chunk_split(base64_encode($attachment['data'])) . "\r\n";
+    }
     $message .= '--' . $boundary . "--\r\n";
 } else {
     $headers[] = 'Content-Type: text/plain; charset=UTF-8';
@@ -202,8 +222,13 @@ if ($saveToFile) {
     $eml = 'To: ' . MAIL_TO . "\r\nSubject: " . $encodedSubject . "\r\n" . implode("\r\n", $headers) . "\r\n\r\n" . $message;
     $ok = @file_put_contents($base . '.eml', $eml) !== false
         && @file_put_contents($base . '.txt', $body) !== false;
-    if ($ok && $attachment) {
-        $ok = @file_put_contents($base . '_' . $attachment['name'], $attachment['data']) !== false;
+    if ($ok) {
+        foreach ($attachments as $attachment) {
+            $ok = @file_put_contents($base . '_' . $attachment['name'], $attachment['data']) !== false;
+            if (!$ok) {
+                break;
+            }
+        }
     }
     if (!$ok) {
         respond(false, 'Tryb testowy: nie udało się zapisać wiadomości do _outbox.', 500);

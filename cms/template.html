@@ -339,14 +339,15 @@
               </div>
 
               <div class="field field--full">
-                <span class="field__legend" id="file-label">Zdjęcie inspiracji <span class="opt">(opcjonalnie)</span></span>
+                <span class="field__legend" id="file-label">Zdjęcia inspiracji <span class="opt">(opcjonalnie)</span></span>
                 <div class="dropzone" id="dropzone">
                   <span class="dropzone__icon" id="dz-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#i-upload"/></svg></span>
-                  <span class="dropzone__text"><strong id="dz-title">Dodaj zdjęcie lub przeciągnij je tutaj</strong><span id="dz-sub">JPG, PNG lub WebP, do 15 MB</span></span>
-                  <input type="file" id="f-plik" name="inspiracja_plik" accept="image/jpeg,image/png,image/webp" aria-labelledby="file-label dz-title" aria-describedby="err-plik">
-                  <button type="button" class="dropzone__clear" id="dz-clear" aria-label="Usuń wybrane zdjęcie"><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#i-close"/></svg></button>
+                  <span class="dropzone__text"><strong id="dz-title">Dodaj zdjęcia lub przeciągnij je tutaj</strong><span id="dz-sub">JPG, PNG lub WebP, do 15 MB każde</span></span>
+                  <input type="file" id="f-plik" name="inspiracja_plik[]" multiple accept="image/jpeg,image/png,image/webp" aria-labelledby="file-label dz-title" aria-describedby="file-hint err-plik">
+                  <button type="button" class="dropzone__clear" id="dz-clear" aria-label="Usuń wybrane zdjęcia"><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#i-close"/></svg></button>
                 </div>
-                <p class="error" id="err-plik">Wybierz plik JPG, PNG lub WebP o rozmiarze do 15 MB.</p>
+                <p class="hint" id="file-hint">Można dodać maksymalnie 5 zdjęć.</p>
+                <p class="error" id="err-plik">Wybierz od 1 do 5 plików JPG, PNG lub WebP o rozmiarze do 15 MB każdy.</p>
               </div>
 
               <div class="field field--full">
