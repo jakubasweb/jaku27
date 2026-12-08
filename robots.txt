@@ -1,5 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /send.php
-
-Sitemap: https://jakudekoracje.pl/sitemap.xml
+Disallow: /
