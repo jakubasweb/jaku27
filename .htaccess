@@ -7,6 +7,9 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # Repozytorium git i pliki konfiguracyjne nie mogą być pobierane
+  RewriteRule (^|/)\.git - [F,L]
+
   # Wymuszenie HTTPS (włącz po zainstalowaniu certyfikatu SSL)
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https

@@ -7,11 +7,12 @@
  */
 declare(strict_types=1);
 
-const MAIL_TO    = 'kontakt@jakudekoracje.pl';
+const MAIL_TO    = 'kontakt@jakudekoracje.pl, ewaj.tarnobrzeg@gmail.com, jakubas.tbg@gmail.com';
 const SITE_NAME  = 'Jaku – Dekoracje balonowe';
 const MAX_FILE   = 8 * 1024 * 1024; // 8 MB (formularz zmniejsza zdjęcia automatycznie)
 const MIN_SECS   = 3;               // minimalny czas wypełniania (ochrona przed botami)
 const COOLDOWN   = 30;              // odstęp między wysyłkami z jednego adresu IP (s)
+const MAX_PER_HOUR = 20;            // łączny limit wysyłek na godzinę (ochrona przed rozproszonym spamem)
 
 /**
  * TRYB TESTOWY: zamiast wysyłać e-mail, zapisuje wiadomość do folderu _outbox/ (plik .eml, .txt i załączone zdjęcie).
@@ -44,6 +45,28 @@ function clean(?string $s, int $max): string
 {
     $s = preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string) $s) ?? '';
     return mb_substr(trim($s), 0, $max);
+}
+
+/** Rejestruje wysyłkę w globalnym liczniku (atomowo); zwraca true, gdy limit godzinowy został wyczerpany. */
+function hourly_limit_hit(): bool
+{
+    $h = @fopen(sys_get_temp_dir() . '/jaku_rl_global', 'c+');
+    if (!$h) {
+        return false;
+    }
+    flock($h, LOCK_EX);
+    $now = time();
+    $times = array_filter(array_map('intval', explode("\n", (string) stream_get_contents($h))), static fn($t) => $t > $now - 3600);
+    $hit = count($times) >= MAX_PER_HOUR;
+    if (!$hit) {
+        $times[] = $now;
+        ftruncate($h, 0);
+        rewind($h);
+        fwrite($h, implode("\n", $times));
+    }
+    flock($h, LOCK_UN);
+    fclose($h);
+    return $hit;
 }
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
@@ -207,6 +230,12 @@ if ($attachments) {
 
 $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
 
+// Limity naliczamy przed wysyłką, żeby równoległe żądania nie omijały cooldownu
+if (hourly_limit_hit()) {
+    respond(false, 'Zbyt wiele zapytań. Spróbuj ponownie później lub zadzwoń: 667 285 016.', 429);
+}
+@touch($rlFile);
+
 $hostHeader = strtolower($hostOnly);
 $isLocal = in_array($hostHeader, ['localhost', '127.0.0.1', '[::1]', '::1'], true);
 $saveToFile = SAVE_TO_FILE ?? $isLocal;
@@ -242,5 +271,4 @@ if (!$sent) {
     respond(false, 'Nie udało się wysłać wiadomości. Spróbuj ponownie lub zadzwoń: 667 285 016.', 500);
 }
 
-@touch($rlFile);
 respond(true, 'Wiadomość wysłana.');

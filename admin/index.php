@@ -156,6 +156,7 @@ try {
             $auth['hash'] = password_hash($new, PASSWORD_DEFAULT);
             cms_json_write(cms_auth_file(), $auth, 0600);
             session_regenerate_id(true);
+            cms_session_purge_others();
             cms_log('password_changed');
             $_SESSION['flash'] = 'Hasło zostało zmienione.';
             admin_redirect('konto');

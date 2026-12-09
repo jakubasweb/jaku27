@@ -94,6 +94,9 @@ try {
         case 'status':
             $auth = cms_auth_load();
             cli_out('Katalog danych: ' . CMS_DATA);
+            if (cms_data_in_webroot()) {
+                cli_out('UWAGA: katalog danych leży w webroot – chroni go tylko .htaccess (nie działa na nginx). Ustaw CMS_DATA poza public_html w cms/config.local.php.');
+            }
             cli_out('Użytkownik:     ' . ($auth['user'] ?? '— brak (user:set)'));
             cli_out('Kod z aplikacji: ' . (!empty($auth['totp']['secret']) ? 'włączony' : 'wyłączony'));
             cli_out('GD + WebP:      ' . (function_exists('imagewebp') ? 'tak' : 'NIE – wgrywanie zdjęć nie zadziała'));

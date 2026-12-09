@@ -197,8 +197,29 @@ function cms_password_error(string $pass): ?string
     return null;
 }
 
-/** Zwraca komunikat błędu albo null po udanym logowaniu. */
+/** Zwraca komunikat błędu albo null po udanym logowaniu. Próby są serializowane, więc limit nie da się ominąć równoległymi żądaniami. */
 function cms_login_attempt(string $user, string $pass, string $code): ?string
+{
+    $lock = @fopen(cms_dir('ratelimit') . '/login.lock', 'c');
+    if ($lock) {
+        flock($lock, LOCK_EX);
+    }
+    $failed = false;
+    try {
+        $result = cms_login_attempt_locked($user, $pass, $code, $failed);
+    } finally {
+        if ($lock) {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
+    }
+    if ($failed) {
+        usleep(random_int(300000, 700000));
+    }
+    return $result;
+}
+
+function cms_login_attempt_locked(string $user, string $pass, string $code, bool &$failed): ?string
 {
     $ipKey = 'ip:' . cms_ip();
     foreach ([$ipKey, 'all'] as $k) {
@@ -233,7 +254,7 @@ function cms_login_attempt(string $user, string $pass, string $code): ?string
     cms_rl_fail($ipKey, CMS_LOGIN_MAX_IP);
     cms_rl_fail('all', CMS_LOGIN_MAX_ALL);
     cms_log('login_fail', ['user' => mb_substr($user, 0, 40)]);
-    usleep(random_int(300000, 700000));
+    $failed = true;
     return 'Nieprawidłowy login, hasło lub kod.';
 }
 
@@ -337,6 +358,27 @@ function cms_same_origin(): bool
         }
     }
     return false;
+}
+
+/** Usuwa wszystkie sesje poza bieżącą (panel ma jednego użytkownika) – po zmianie hasła. */
+function cms_session_purge_others(): void
+{
+    $current = 'sess_' . session_id();
+    foreach (glob(cms_dir('sessions') . '/sess_*') ?: [] as $f) {
+        if (basename($f) !== $current) {
+            @unlink($f);
+        }
+    }
+}
+
+/** Czy katalog danych leży w webroot (wtedy ochrona zależy wyłącznie od .htaccess). */
+function cms_data_in_webroot(): bool
+{
+    $data = realpath(CMS_DATA) ?: CMS_DATA;
+    $root = realpath(CMS_ROOT) ?: CMS_ROOT;
+    $data = str_replace('\\', '/', $data);
+    $root = rtrim(str_replace('\\', '/', $root), '/') . '/';
+    return strpos($data . '/', $root) === 0;
 }
 
 function cms_session_cleanup(): void
