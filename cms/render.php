@@ -232,6 +232,7 @@ function cms_render_html(array $content): string
     if ($tpl === false) {
         throw new RuntimeException('Brak pliku szablonu.');
     }
+    $content = cms_images_resolve(cms_content_migrate($content));
     $content['contact']['tel'] = cms_phone_tel((string) $content['contact']['phone']);
     $html = cms_tpl_render(cms_tpl_parse($tpl), [$content], ['ld_json' => cms_ld_json($content)]);
 

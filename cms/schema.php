@@ -47,6 +47,9 @@ function cms_schema(): array
                 ['path' => 'hero.title', 'type' => 'text', 'label' => 'Nagłówek', 'max' => 100, 'help' => 'Duży tytuł na samej górze strony.'],
                 ['path' => 'hero.suffix', 'type' => 'text', 'label' => 'Dopisek w nagłówku (mniejszy, w drugiej linii)', 'max' => 80],
                 ['path' => 'hero.lead', 'type' => 'textarea', 'label' => 'Krótki opis pod nagłówkiem', 'max' => 300],
+                ['path' => 'hero.image', 'type' => 'image', 'label' => 'Zdjęcie w tle nagłówka',
+                    'help' => 'Najlepiej poziome, szerokie zdjęcie (min. 1600 px). Tekst leży na lewo i na dole, więc najważniejsze elementy zdjęcia umieść na górze i po prawej.',
+                    'default' => ['id' => 'hero', 'alt' => 'Kolorowa girlanda z balonów w pastelowych kolorach tęczy ze złotymi gwiazdkami i srebrnymi balonami w kształcie gwiazd']],
                 ['path' => 'usp', 'type' => 'list', 'fixed' => true, 'label' => 'Cztery atuty pod zdjęciem', 'itemLabel' => 'Atut',
                     'item' => [
                         ['key' => 'title', 'type' => 'text', 'label' => 'Tytuł', 'max' => 50],
@@ -61,6 +64,7 @@ function cms_schema(): array
                     'item' => [
                         ['key' => 'title', 'type' => 'text', 'label' => 'Nazwa', 'max' => 40],
                         ['key' => 'text', 'type' => 'textarea', 'label' => 'Opis', 'max' => 200],
+                        ['key' => 'image', 'type' => 'image', 'label' => 'Zdjęcie w tle kafelka', 'help' => 'Kafelek jest wysoki (ok. 3:4) – najlepiej sprawdza się zdjęcie pionowe. Na dole zdjęcie jest przyciemnione pod tekst.'],
                     ]],
             ]),
         ],
@@ -99,6 +103,10 @@ function cms_schema(): array
                 ['path' => 'about.title', 'type' => 'text', 'label' => 'Nagłówek', 'max' => 80],
                 ['path' => 'about.p1', 'type' => 'textarea', 'label' => 'Pierwszy akapit', 'max' => 800],
                 ['path' => 'about.p2', 'type' => 'textarea', 'label' => 'Drugi akapit', 'max' => 800],
+                ['path' => 'about.image1', 'type' => 'image', 'label' => 'Pierwsze zdjęcie (lewa kolumna)', 'help' => 'Zdjęcie pionowe (proporcje 3:4); zostanie przycięte do środka.',
+                    'default' => ['id' => 'g39', 'alt' => 'Słup z balonów w bieli, zieleni i złocie przygotowany na komunię']],
+                ['path' => 'about.image2', 'type' => 'image', 'label' => 'Drugie zdjęcie (prawa kolumna)', 'help' => 'Zdjęcie pionowe (proporcje 3:4); zostanie przycięte do środka.',
+                    'default' => ['id' => 'g37', 'alt' => 'Różowa dekoracja z balonów i ścianką z cekinów na roczek']],
                 ['path' => 'about.values', 'type' => 'list', 'fixed' => true, 'label' => 'Cztery wyróżniki', 'itemLabel' => 'Wyróżnik',
                     'item' => [
                         ['key' => 'title', 'type' => 'text', 'label' => 'Tytuł', 'max' => 50],

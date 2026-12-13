@@ -8,8 +8,8 @@ function cms_image_fit(int $w, int $h, int $maxW, int $maxH): array
     return [max(1, (int) round($w * $r)), max(1, (int) round($h * $r))];
 }
 
-/** @return array{id:string,w:int,h:int} */
-function cms_image_process(array $file): array
+/** Waliduje wgrany plik i zwraca obraz GD (po korekcie obrotu z EXIF) wraz z wymiarami. */
+function cms_image_open(array $file): array
 {
     if (!function_exists('imagecreatefromstring') || !function_exists('imagewebp')) {
         throw new RuntimeException('Serwer nie obsługuje przetwarzania obrazów (brak GD z WebP).');
@@ -51,8 +51,13 @@ function cms_image_process(array $file): array
         }
     }
 
-    $w = imagesx($img);
-    $h = imagesy($img);
+    return [$img, imagesx($img), imagesy($img)];
+}
+
+/** @return array{id:string,w:int,h:int} */
+function cms_image_process(array $file): array
+{
+    [$img, $w, $h] = cms_image_open($file);
     $id = 'u' . bin2hex(random_bytes(5));
     $written = [];
     try {

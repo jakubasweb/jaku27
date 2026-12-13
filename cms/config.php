@@ -13,6 +13,8 @@ defined('CMS_ROOT') || define('CMS_ROOT', dirname(__DIR__));
 defined('CMS_DATA') || define('CMS_DATA', CMS_ROOT . '/data');
 defined('CMS_GALLERY') || define('CMS_GALLERY', CMS_ROOT . '/img/web/gallery');
 
+defined('CMS_SLOTS') || define('CMS_SLOTS', CMS_ROOT . '/img/web/slots');   // obrazy tła wgrywane przez panel
+
 const CMS_SESSION_IDLE   = 1800;      // wylogowanie po bezczynności (s)
 const CMS_SESSION_MAX    = 28800;     // maksymalny czas jednej sesji (s)
 const CMS_LOGIN_WINDOW   = 900;       // okno liczenia nieudanych logowań (s)

@@ -19,7 +19,7 @@ function cms_content_load(): array
     if ($c === null) {
         throw new RuntimeException('Brak pliku treści (data/content.json).');
     }
-    return $c;
+    return cms_content_migrate($c);
 }
 
 function cms_path_get(array $arr, string $path)
@@ -103,6 +103,17 @@ function cms_field_value(array $f, $in, $old, array &$errors, string $where)
             return $v;
         case 'bool':
             return !empty($in);
+        case 'image':
+            $cur = cms_image_normalize($f, $old);
+            if (!is_array($in)) {
+                return $cur;
+            }
+            $id = is_string($in['id'] ?? null) ? $in['id'] : '';
+            if ($id !== $cur['id'] && cms_image_info($id) === null) {
+                $errors[] = 'Pole „' . $label . '” wskazuje nieznany lub usunięty obraz. Wgraj obraz ponownie.';
+                $id = $cur['id'];
+            }
+            return ['id' => $id, 'alt' => cms_clean_text($in['alt'] ?? '', 200)];
         case 'select':
             $opts = $f['options'] ?? [];
             if (is_string($in) && array_key_exists($in, $opts)) {
@@ -269,6 +280,7 @@ function cms_content_save(array $new): void
         throw $e;
     }
     cms_gallery_cleanup($new);
+    cms_slots_cleanup($new);
 }
 
 function cms_content_restore(string $name): void
@@ -280,6 +292,7 @@ function cms_content_restore(string $name): void
     if ($c === null) {
         throw new RuntimeException('Nie można odczytać kopii.');
     }
+    $c = cms_content_migrate($c);
     $c['gallery']['items'] = array_values(array_filter(
         (array) ($c['gallery']['items'] ?? []),
         static fn($it) => is_file(CMS_GALLERY . '/' . $it['id'] . '-sm.webp')
@@ -297,11 +310,11 @@ function cms_gallery_ids(array $content): array
 /** Usuwa wgrane przez panel, nieużywane zdjęcia (poza bieżącą treścią i kopiami zapasowymi). */
 function cms_gallery_cleanup(array $content): void
 {
-    $keep = array_flip(cms_gallery_ids($content));
+    $keep = array_flip(cms_gallery_ids($content)) + cms_uploaded_ids((string) json_encode($content));
     foreach (cms_backups_list() as $b) {
         $c = cms_json_read(cms_backups_dir() . '/' . $b['name']);
         if ($c) {
-            $keep += array_flip(cms_gallery_ids($c));
+            $keep += array_flip(cms_gallery_ids($c)) + cms_uploaded_ids((string) json_encode($c));
         }
     }
     foreach (glob(CMS_GALLERY . '/u*-*.webp') ?: [] as $f) {

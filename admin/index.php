@@ -106,10 +106,16 @@ try {
             admin_redirect();
 
         case 'upload':
-            if (count((array) ($_SESSION['pending'] ?? [])) >= 100) {
+            if (count((array) ($_SESSION['pending'] ?? [])) + count((array) ($_SESSION['pending_slots'] ?? [])) >= 100) {
                 admin_json(['ok' => false, 'error' => 'Zbyt wiele niezapisanych zdjęć. Najpierw zapisz zmiany.'], 429);
             }
             try {
+                if (($_POST['kind'] ?? '') === 'slot') {
+                    $img = cms_image_process_slot((array) ($_FILES['photo'] ?? []));
+                    $_SESSION['pending_slots'][$img['id']] = true;
+                    cms_log('upload', ['id' => $img['id']]);
+                    admin_json(['ok' => true, 'id' => $img['id'], 'src' => cms_image_info($img['id'])['src'] ?? '']);
+                }
                 $img = cms_image_process((array) ($_FILES['photo'] ?? []));
             } catch (RuntimeException $e) {
                 admin_json(['ok' => false, 'error' => $e->getMessage()], 422);
@@ -127,6 +133,7 @@ try {
             }
             cms_content_save($new);
             $_SESSION['pending'] = [];
+            $_SESSION['pending_slots'] = [];
             cms_log('save');
             $_SESSION['flash'] = 'Zapisano. Zmiany są już widoczne na stronie.';
             admin_redirect($tab);

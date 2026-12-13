@@ -128,6 +128,48 @@
     });
   }
 
+  /* ---------- Obrazy tła (pola „image”) ---------- */
+  function setImage(box, id, src, alt) {
+    box.querySelector('[data-image-id]').value = id;
+    box.querySelector('[data-image-preview]').src = '../' + src;
+    if (alt !== null) box.querySelector('[data-image-alt]').value = alt;
+    markDirty();
+  }
+
+  document.addEventListener('change', function (e) {
+    var inp = e.target.closest ? e.target.closest('[data-image-upload]') : null;
+    if (!inp || !inp.files.length) return;
+    var box = inp.closest('[data-image]');
+    var out = box.querySelector('[data-image-status]');
+    var f = inp.files[0];
+    inp.value = '';
+    out.textContent = 'Przetwarzanie: ' + f.name + '…';
+    var fd = new FormData();
+    fd.append('a', 'upload');
+    fd.append('kind', 'slot');
+    fd.append('photo', f);
+    fd.append('csrf', csrf);
+    fetch('./', { method: 'POST', body: fd, credentials: 'same-origin', headers: { 'X-CSRF-Token': csrf } })
+      .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'Błąd serwera.' }; }); })
+      .then(function (j) {
+        if (j.ok) {
+          setImage(box, j.id, j.src, null);
+          out.textContent = 'Obraz wybrany. Kliknij „Zapisz i opublikuj”, aby pokazać go na stronie.';
+        } else {
+          out.textContent = 'Błąd: ' + j.error;
+        }
+      })
+      .catch(function () { out.textContent = 'Błąd: brak połączenia.'; });
+  });
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-image-reset]');
+    if (!btn) return;
+    var box = btn.closest('[data-image]');
+    setImage(box, box.getAttribute('data-default-id'), box.getAttribute('data-default-src'), box.getAttribute('data-default-alt'));
+    box.querySelector('[data-image-status]').textContent = 'Przywrócono obraz domyślny. Kliknij „Zapisz i opublikuj”, aby zapisać.';
+  });
+
   /* ---------- Niezapisane zmiany i podtrzymanie sesji ---------- */
   function markDirty() {
     dirty = true;

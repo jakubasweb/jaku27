@@ -29,6 +29,9 @@ data/logs/
 # Zdjęcia wgrane przez panel (żyją tylko na serwerze; stare pliki g*.webp są w repozytorium)
 img/web/gallery/u*.webp
 
+# Obrazy tła wgrane przez panel (żyją tylko na serwerze)
+img/web/slots/
+
 # Logi i kopie zapasowe
 *.log
 *.bak

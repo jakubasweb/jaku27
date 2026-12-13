@@ -55,8 +55,26 @@ function cms_ui_field(array $f, string $name, $value, string $id): string
                 . '<textarea id="' . $id . '" name="' . h($name) . '" rows="' . $rows . '">' . h(implode("\n", (array) $value)) . '</textarea>' . $help . '</div>';
         case 'bool':
             return '<div class="field"><label class="check"><input type="checkbox" name="' . h($name) . '" value="1"' . ($value ? ' checked' : '') . '> ' . $label . '</label></div>';
-        case 'select':
-            $o = '';
+        case 'image':
+            $cur = cms_image_normalize($f, $value);
+            $info = cms_image_info($cur['id']);
+            $def = '';
+            if (!empty($f['default']['id'])) {
+                $defInfo = cms_image_info((string) $f['default']['id']);
+                $info ??= $defInfo;
+                $def = ' data-default-id="' . h($f['default']['id']) . '" data-default-alt="' . h($f['default']['alt'] ?? '') . '" data-default-src="' . h($defInfo['src'] ?? '') . '"';
+            }
+            return '<div class="field imgfield" data-image' . $def . '><span class="imgfield__label" id="' . $id . 'l">' . $label . '</span>'
+                . '<div class="imgfield__row"><img class="imgfield__preview" src="../' . h($info['src'] ?? '') . '" alt="" data-image-preview>'
+                . '<div class="imgfield__ctl"><input type="hidden" name="' . h($name) . '[id]" value="' . h($cur['id']) . '" data-image-id>'
+                . '<div class="imgfield__btns"><input id="' . $id . 'f" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp" data-image-upload aria-describedby="' . $id . 's">'
+                . '<label class="btn btn--small imgfield__pick" for="' . $id . 'f">Zmień obraz</label>'
+                . ($def !== '' ? '<button type="button" class="btn btn--small" data-image-reset>Przywróć domyślny</button>' : '') . '</div>'
+                . '<p class="upload__status" id="' . $id . 's" role="status" aria-live="polite" data-image-status></p>'
+                . '<label for="' . $id . 'a">Opis obrazu <span class="muted">(dla Google i osób niewidomych; zostaw puste, jeśli obraz jest tylko ozdobą)</span></label>'
+                . '<input id="' . $id . 'a" type="text" name="' . h($name) . '[alt]" value="' . h($cur['alt']) . '" maxlength="200" data-image-alt></div></div>' . $help . '</div>';
+                        case 'select':
+                            $o = '';
             foreach ($f['options'] as $k => $t) {
                 $o .= '<option value="' . h($k) . '"' . ((string) $k === (string) $value ? ' selected' : '') . '>' . h($t) . '</option>';
             }

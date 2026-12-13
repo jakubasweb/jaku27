@@ -29,7 +29,7 @@
 
   <link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/webp" href="img/web/hero-1600.webp" imagesrcset="img/web/hero-480.webp 480w, img/web/hero-800.webp 800w, img/web/hero-1200.webp 1200w, img/web/hero-1600.webp 1600w, img/web/hero-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="{{hero.image.src}}" imagesrcset="{{hero.image.srcset}}" imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
 
   <script type="application/ld+json">
@@ -74,10 +74,10 @@
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__media">
-        <img src="img/web/hero-1600.webp"
-             srcset="img/web/hero-480.webp 480w, img/web/hero-800.webp 800w, img/web/hero-1200.webp 1200w, img/web/hero-1600.webp 1600w, img/web/hero-1920.webp 1920w"
-             sizes="100vw" width="1920" height="1396" fetchpriority="high" decoding="async"
-             alt="Kolorowa girlanda z balonów w pastelowych kolorach tęczy ze złotymi gwiazdkami i srebrnymi balonami w kształcie gwiazd">
+        <img src="{{hero.image.src}}"
+             srcset="{{hero.image.srcset}}"
+             sizes="100vw" width="{{hero.image.w}}" height="{{hero.image.h}}" fetchpriority="high" decoding="async"
+             alt="{{hero.image.alt}}">
       </div>
       <div class="hero__veil" aria-hidden="true"></div>
       <div class="container hero__inner">
@@ -119,7 +119,7 @@
 {{#each occasions.items}}
           <li>
             <a class="occasion" href="#realizacje" data-filter-link="{{key}}">
-              <img src="img/web/gallery/{{img}}-sm.webp" width="{{w}}" height="{{h}}" loading="lazy" decoding="async" alt="{{alt}}">
+              <img src="{{image.src}}" srcset="{{image.srcset}}" sizes="(max-width:560px) 100vw, (max-width:960px) 50vw, 25vw" width="{{image.w}}" height="{{image.h}}" loading="lazy" decoding="async" alt="{{image.alt}}">
               <div class="occasion__body">
                 <span class="occasion__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#{{icon}}"/></svg></span>
                 <h3>{{title}}</h3>
@@ -379,8 +379,8 @@
     <section class="section" id="o-mnie" aria-labelledby="omnie-title">
       <div class="container about">
         <div class="about__media">
-          <img src="img/web/gallery/g39-sm.webp" width="570" height="960" loading="lazy" decoding="async" alt="Słup z balonów w bieli, zieleni i złocie przygotowany na komunię">
-          <img src="img/web/gallery/g37-sm.webp" width="640" height="830" loading="lazy" decoding="async" alt="Różowa dekoracja z balonów i ścianką z cekinów na roczek">
+          <img src="{{about.image1.src}}" srcset="{{about.image1.srcset}}" sizes="(max-width:900px) 45vw, 280px" width="{{about.image1.w}}" height="{{about.image1.h}}" loading="lazy" decoding="async" alt="{{about.image1.alt}}">
+          <img src="{{about.image2.src}}" srcset="{{about.image2.srcset}}" sizes="(max-width:900px) 45vw, 280px" width="{{about.image2.w}}" height="{{about.image2.h}}" loading="lazy" decoding="async" alt="{{about.image2.alt}}">
           <span class="about__badge"><img src="img/web/logo-112.webp" width="102" height="102" loading="lazy" decoding="async" alt="Logo Jaku – Dekoracje balonowe na imprezy"></span>
         </div>
         <div class="about__text">

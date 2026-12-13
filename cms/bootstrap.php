@@ -7,3 +7,4 @@ require __DIR__ . '/schema.php';
 require __DIR__ . '/render.php';
 require __DIR__ . '/content.php';
 require __DIR__ . '/images.php';
+require __DIR__ . '/slots.php';

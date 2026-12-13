@@ -24,6 +24,7 @@ Prosty panel w PHP (bez bazy danych i bibliotek): klientka loguje się, edytuje 
 - `cms/schema.php` – opis pól widocznych w panelu (dodanie pola = wpis w schemacie + znacznik w szablonie).
 - `data/backups/` – ostatnie 30 wersji treści (przywracanie w panelu, zakładka „Konto i kopie”).
 - Zdjęcia dodane w panelu trafiają do `img/web/gallery/` jako `u*-sm.webp` i `u*-lg.webp` (ponownie kodowane do WebP, z korektą obrotu EXIF).
+- **Obrazy tła** (nagłówek, kafelki okazji, „O mnie” i każdy kolejny element) to pola schematu typu `image` – w panelu przy danej sekcji: podgląd, „Zmień obraz”, „Przywróć domyślny” i opis. Wgrany obraz powstaje w kilku szerokościach (480–1920 px, `srcset`) w `img/web/slots/s*-<szerokość>.webp`. Nowy obraz w przyszłości: dodaj do `cms/schema.php` pole `['path' => 'sekcja.image', 'type' => 'image', 'label' => '…', 'default' => ['id' => 'g39', 'alt' => '…']]` (w liście: `['key' => 'image', 'type' => 'image', …]`) i użyj w szablonie `{{sekcja.image.src}}`, `{{sekcja.image.srcset}}`, `{{sekcja.image.w}}`, `{{sekcja.image.h}}`, `{{sekcja.image.alt}}`. Logika: `cms/slots.php`.
 
 **Pierwsze uruchomienie (przez SSH, w katalogu strony)**
 
@@ -78,5 +79,5 @@ Panel CMS testujesz lokalnie tym samym serwerem (dodaj `-d extension=gd -d exten
 - `img/web/` – zdjęcia WebP w dwóch rozmiarach (`-sm` miniatury, `-lg` powiększenia), hero, logo, ikony, `og-image.jpg`
 - `img/icons.svg` – sprite ikon SVG
 - `admin/` – panel CMS (`index.php`, `admin.css`, `admin.js`)
-- `cms/` – logika CMS (`core.php` logowanie/sesje, `content.php` zapis i kopie, `render.php` generator, `images.php` zdjęcia, `schema.php` pola panelu, `template.html` szablon strony, `cli.php` polecenia administratora)
+- `cms/` – logika CMS (`core.php` logowanie/sesje, `content.php` zapis i kopie, `render.php` generator, `images.php` zdjęcia, `slots.php` obrazy tła, `schema.php` pola panelu, `template.html` szablon strony, `cli.php` polecenia administratora)
 - `data/content.seed.json` – wzorzec treści strony
