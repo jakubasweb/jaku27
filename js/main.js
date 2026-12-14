@@ -195,6 +195,14 @@
       if (unknownDate.checked) { dateInput.value = ''; setError(dateInput, false); }
     });
 
+    /* Dodaje https:// do linku wpisanego bez protokołu (np. pin.it/abc) */
+    const withScheme = (v) => {
+      const t = v.trim();
+      return t === '' || /^https?:\/\//i.test(t) ? t : `https://${t}`;
+    };
+    const linkField = document.getElementById('f-link');
+    linkField.addEventListener('blur', () => { linkField.value = withScheme(linkField.value); });
+
     const validators = {
       'f-imie': (f) => f.value.trim().length >= 2,
       'f-telefon': (f) => {
@@ -205,7 +213,7 @@
       'f-okazja': (f) => f.value !== '',
       'f-data': (f) => f.disabled || (f.value !== '' && (!f.min || f.value >= f.min)),
       'f-lokalizacja': (f) => f.value.trim().length >= 2,
-      'f-link': (f) => f.value.trim() === '' || /^https?:\/\/\S+\.\S+/i.test(f.value.trim()),
+      'f-link': (f) => withScheme(f.value) === '' || /^https?:\/\/\S+\.\S+/i.test(withScheme(f.value)),
       'f-plik': (f) => !f.files.length || (f.files.length <= MAX_FILES && [...f.files].every((x) => FILE_TYPES.includes(x.type) && x.size <= MAX_FILE)),
       'f-zgoda': (f) => f.checked
     };
@@ -298,6 +306,7 @@
       });
       if (firstBad) { firstBad.focus(); return; }
 
+      linkField.value = withScheme(linkField.value);
       setBusy(true);
       const fd = new FormData(form);
       const files = [...fileInput.files];

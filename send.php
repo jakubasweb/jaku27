@@ -106,6 +106,7 @@ $dataNieznana = ($_POST['data_nieznana'] ?? '') === 'tak';
 $lokalizacja = clean($_POST['lokalizacja'] ?? '', 120);
 $kolory      = clean($_POST['kolory'] ?? '', 120);
 $link        = clean($_POST['inspiracja_link'] ?? '', 300);
+if ($link !== '' && !preg_match('#^https?://#i', $link)) { $link = 'https://' . $link; }
 $zgoda       = ($_POST['zgoda'] ?? '') === 'tak';
 
 $okazje = ['Chrzciny', 'Komunia Święta', 'Urodziny / roczek', 'Osiemnastka / jubileusz', 'Wesele / rocznica', 'Otwarcie lokalu / event firmowy', 'Inna okazja'];
