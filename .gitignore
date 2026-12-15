@@ -32,6 +32,9 @@ img/web/gallery/u*.webp
 # Obrazy tła wgrane przez panel (żyją tylko na serwerze)
 img/web/slots/
 
+# Notatki projektowe (lokalna wiedza, nie do repozytorium)
+know.md
+
 # Logi i kopie zapasowe
 *.log
 *.bak

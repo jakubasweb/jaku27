@@ -51,14 +51,26 @@ Nie ma instalatora w przeglądarce ani „odzyskiwania hasła” – to celowe (
 
 ## Do zrobienia przed publikacją
 
-1. **Domena** – adres `https://test.jakudekoracje.pl` (zamień go tylko przy zmianie domeny): w `data/content.seed.json` (pole `site.url` – używane w canonical, Open Graph i JSON-LD generowanych w `index.html`; jeśli panel już działa, popraw też `data/content.json`), a także w `polityka-prywatnosci.html`, `regulamin.html`, `robots.txt`. Potem `php cms/cli.php render`.
-2. **Formularz** – `send.php` wysyła maile przez `mail()` na `kontakt@jakudekoracje.pl` (stała `MAIL_TO` na górze pliku). Hosting musi obsługiwać PHP 7.4+. Po wdrożeniu wyślij testowe zapytanie ze zdjęciem.
-3. **HTTPS** – włącz certyfikat SSL; `.htaccess` przekierowuje wtedy ruch na HTTPS (wymaga Apache + mod_rewrite). Na nginx przenieś reguły ręcznie.
-4. **Treści do weryfikacji** – ceny „od”, godziny odpowiedzi (24 h), zasady zadatku/dojazdu/montażu, lista miejscowości i odpowiedzi FAQ to propozycje; dopasuj je do swojej oferty (większość edytujesz w panelu `/admin/`; ceny trafiają też do JSON-LD).
-5. **Dokumenty prawne** – `polityka-prywatnosci.html` i `regulamin.html` to wzorce przygotowane bez danych firmowych. Jeśli prowadzisz działalność gospodarczą, uzupełnij dane identyfikacyjne wymagane przepisami (nazwa firmy, adres, NIP) i najlepiej poproś o weryfikację prawnika.
-6. **Zdjęcie w hero** (`img/pagedesign/hero-bg.jpg`) – upewnij się, że masz prawa do jego użycia.
-7. **Statystyki / marketing** – strona nie używa zewnętrznych skryptów. Jeśli dodasz np. Google Analytics, wstaw go jako `<script type="text/plain" data-consent="analytics" src="…"></script>` (uruchomi się dopiero po zgodzie z banera) i dopisz domeny do nagłówka `Content-Security-Policy` w `.htaccess`.
-8. **Social media** – w stopce nie ma linków do Facebooka/Instagrama; dodaj je, gdy będą gotowe.
+1. **Odblokuj indeksowanie (SEO/GEO)** – środowisko testowe jest zablokowane przed wyszukiwarkami i botami AI. Na produkcji: (a) usuń `<meta name="robots" content="noindex, nofollow">` z `cms/template.html` (linia 9) i uruchom `php cms/cli.php render`; (b) usuń tę samą metkę z `polityka-prywatnosci.html` i `regulamin.html` (`404.html` zostaw z `noindex`); (c) w `robots.txt` zamień `Disallow: /` na `Allow: /` (ewentualnie z `Disallow: /admin/` i `Disallow: /data/`) i dodaj linię `Sitemap: https://twojadomena.pl/sitemap.xml`; (d) dodaj `sitemap.xml`. Panel `/admin/` ma własny `X-Robots-Tag: noindex` – nie ruszaj go. Po wdrożeniu sprawdź `https://twojadomena.pl/robots.txt` oraz źródło strony głównej.
+2. **Domena** – adres `https://test.jakudekoracje.pl` (zamień go tylko przy zmianie domeny): w `data/content.seed.json` (pole `site.url` – używane w canonical, Open Graph i JSON-LD generowanych w `index.html`; jeśli panel już działa, popraw też `data/content.json`), a także w `polityka-prywatnosci.html`, `regulamin.html`, `robots.txt`. Potem `php cms/cli.php render`.
+3. **Formularz** – `send.php` wysyła maile przez `mail()` na `kontakt@jakudekoracje.pl` (stała `MAIL_TO` na górze pliku). Hosting musi obsługiwać PHP 7.4+. Po wdrożeniu wyślij testowe zapytanie ze zdjęciem.
+4. **HTTPS** – włącz certyfikat SSL; `.htaccess` przekierowuje wtedy ruch na HTTPS (wymaga Apache + mod_rewrite). Na nginx przenieś reguły ręcznie.
+5. **Treści do weryfikacji** – ceny „od”, godziny odpowiedzi (24 h), zasady zadatku/dojazdu/montażu, lista miejscowości i odpowiedzi FAQ to propozycje; dopasuj je do swojej oferty (większość edytujesz w panelu `/admin/`; ceny trafiają też do JSON-LD).
+6. **Dokumenty prawne** – `polityka-prywatnosci.html` i `regulamin.html` to wzorce przygotowane bez danych firmowych. Jeśli prowadzisz działalność gospodarczą, uzupełnij dane identyfikacyjne wymagane przepisami (nazwa firmy, adres, NIP) i najlepiej poproś o weryfikację prawnika.
+7. **Zdjęcie w hero** (`img/pagedesign/hero-bg.jpg`) – upewnij się, że masz prawa do jego użycia.
+8. **Statystyki / marketing** – strona nie używa zewnętrznych skryptów. Jeśli dodasz np. Google Analytics, wstaw go jako `<script type="text/plain" data-consent="analytics" src="…"></script>` (uruchomi się dopiero po zgodzie z banera) i dopisz domeny do nagłówka `Content-Security-Policy` w `.htaccess`.
+9. **Social media** – w stopce nie ma linków do Facebooka/Instagrama; dodaj je, gdy będą gotowe.
+
+## Priorytety do zrobienia
+
+Priorytety z analizy gotowości strony pod Generative Engine Optimization (GEO): [sesja „Generative Engine Optimization readiness”](agent-host-session://ahp-session/ff461f0f-cdb3-4a2e-b741-ca4d8a88eb93).
+
+1. **Odblokować indeksację przed publikacją** – usunąć `<meta name="robots" content="noindex, nofollow">` z `cms/template.html` (oraz z `regulamin.html`, `polityka-prywatnosci.html`), zmienić `robots.txt` z `Disallow: /` na `Allow` i dodać wpis `Sitemap:`. Potem `php cms/cli.php render`. Rozważyć jawne reguły dla botów AI (GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Google-Extended).
+2. **Dodać `sitemap.xml`** oraz rozszerzyć JSON-LD: `sameAs` (Google Business Profile, Facebook, Instagram), `openingHours`, pełny adres, `geo`, `priceCurrency` na poziomie `Offer`, opis i typ okazji w `Service`, `ImageObject` dla realizacji.
+3. **Wzmocnić zaufanie (E-E-A-T)** – zebrać 5–10 opinii klientów i opublikować je z `Review`/`AggregateRating`, założyć i podlinkować Google Business Profile, uzupełnić dane firmy (nazwa, adres, NIP), rozbudować sekcję „O mnie” (staż, liczba realizacji, specjalizacja).
+4. **Dodać podstrony per okazja (3–4 strony)** – chrzciny, komunie, urodziny, ewentualnie ścianki/łuki. Każda z 400–800 słów unikalnej treści (typowe zestawy, widełki cen, własne zdjęcia), własnym FAQ, `Service`/`FAQPage`/`BreadcrumbList` w JSON-LD i CTA do formularza na onepage (`/#wycena`). Onepage zostaje hubem: karty w sekcji „Okazje” linkują do podstron. Wymaga rozbudowy CMS (schemat, szablon, render). Podstron per miejscowość na razie nie tworzyć (duplikaty treści) – pokrywa je sekcja „Obszar działania”; ewentualnie później Tarnobrzeg/Stalowa Wola, gdy będą realne realizacje i opinie stamtąd.
+5. **Dodać treści referencyjne** – poradniki i porównania (np. lateks czy folia, ile balonów na girlandę) oraz cennik z widełkami i przykładami.
+6. **Opcjonalnie: `llms.txt`** – krótki opis oferty i linki do najważniejszych podstron.
 
 ## Test formularza lokalnie (bez wysyłania maili)
 
