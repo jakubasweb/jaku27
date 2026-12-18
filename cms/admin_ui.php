@@ -123,7 +123,7 @@ function cms_ui_gallery_card(string $idx, array $it): string
     $base = 'f[gallery][items][' . $idx . ']';
     $cats = '';
     foreach (CMS_CATEGORIES as $k => $t) {
-        $cats .= '<option value="' . h($k) . '"' . (($it['cat'] ?? 'inne') === $k ? ' selected' : '') . '>' . h($t) . '</option>';
+        $cats .= '<option value="' . h($k) . '"' . (($it['cat'] ?? CMS_CATEGORY_DEFAULT) === $k ? ' selected' : '') . '>' . h($t) . '</option>';
     }
     $id = (string) ($it['id'] ?? '');
     $uid = 'g' . bin2hex(random_bytes(4));
@@ -151,7 +151,7 @@ function cms_ui_gallery(array $items): string
     foreach (array_values($items) as $i => $it) {
         $h .= cms_ui_gallery_card((string) $i, $it);
     }
-    $h .= '</ul><template data-template>' . cms_ui_gallery_card('__i__', ['cat' => 'inne']) . '</template></div>';
+    $h .= '</ul><template data-template>' . cms_ui_gallery_card('__i__', ['cat' => CMS_CATEGORY_DEFAULT]) . '</template></div>';
     return $h;
 }
 

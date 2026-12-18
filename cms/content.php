@@ -191,7 +191,7 @@ function cms_gallery_value(array $old, $in, array $pending, array &$errors): arr
         $cat = is_string($row['cat'] ?? null) ? $row['cat'] : '';
         $cap = cms_clean_text($row['cap'] ?? '', 80);
         $alt = cms_clean_text($row['alt'] ?? '', 200);
-        $item['cat'] = array_key_exists($cat, CMS_CATEGORIES) ? $cat : 'inne';
+        $item['cat'] = array_key_exists($cat, CMS_CATEGORIES) ? $cat : CMS_CATEGORY_DEFAULT;
         $item['cap'] = $cap !== '' ? $cap : ($alt !== '' ? mb_substr($alt, 0, 80) : 'Realizacja');
         $item['alt'] = $alt !== '' ? $alt : ($cap !== '' ? $cap : 'Dekoracja z balonów');
         $out[] = $item;

@@ -7,10 +7,10 @@
     "region": "podkarpackie"
   },
   "seo": {
-    "title": "Dekoracje balonowe Tarnobrzeg i okolice – chrzciny, komunie, urodziny | Jaku",
-    "description": "Dekoracje z balonów na chrzciny, komunie, urodziny i inne okazje w Tarnobrzegu i okolicach. Girlandy, ścianki, łuki i bukiety z helem. Bezpłatna wycena w 24 godziny.",
-    "og_title": "Dekoracje balonowe na wyjątkowe okazje – Tarnobrzeg i okolice",
-    "og_description": "Girlandy, ścianki, łuki i bukiety z balonów na chrzciny, komunie, urodziny i inne imprezy. Bezpłatna wycena w 24 h."
+    "title": "Dekoracje balonowe i eventy – Tarnobrzeg i okolice | Jaku",
+    "description": "Eventy, dekoracje balonowe na chrzest, komunię i wesele, urodziny oraz balony z helem i upominki w Tarnobrzegu i okolicach. Fotościanki, girlandy, łuki. Bezpłatna wycena w 24 h.",
+    "og_title": "Dekoracje balonowe i eventy – Tarnobrzeg i okolice",
+    "og_description": "Eventy, dekoracje balonowe na chrzest, komunię i wesele, urodziny, balony z helem i upominki. Bezpłatna wycena w 24 h."
   },
   "contact": {
     "phone": "667 285 016",
@@ -20,7 +20,7 @@
   "hero": {
     "title": "Dekoracje balonowe na wyjątkowe okazje",
     "suffix": "– Tarnobrzeg i okolice",
-    "lead": "Girlandy, ścianki, łuki i bukiety z balonów na chrzciny, komunie, urodziny i inne okazje – dopasowane do Twojej sali i pomysłu."
+    "lead": "Balonowe ścianki, girlandy, bukiety helowe na chrzciny, komunie, wesela, urodziny i eventy – dopasowane do Twojej wyjątkowej chwili."
   },
   "usp": [
     {
@@ -49,24 +49,24 @@
     "lead": "Każda uroczystość ma swój klimat. Dobieram formę, kolory i skalę dekoracji tak, aby podkreślić to, co dla Ciebie najważniejsze.",
     "items": [
       {
-        "key": "chrzciny",
-        "img": "g17",
+        "key": "eventy",
+        "img": "g11",
         "w": 640,
-        "h": 601,
-        "alt": "Błękitno-biało-srebrna girlanda z balonów przy tablicy na chrzest",
-        "icon": "i-drop",
-        "title": "Chrzciny",
-        "text": "Delikatne kolory i czułe detale na ten wyjątkowy dzień."
+        "h": 832,
+        "alt": "Niebiesko-złoty łuk balonowy nad wejściem do sklepu",
+        "icon": "i-sparkles",
+        "title": "Eventy",
+        "text": "Balonowe girlandy/ łuki na otwarcia lokali, eventy plenerowe."
       },
       {
-        "key": "komunie",
+        "key": "dekoracje",
         "img": "g24",
         "w": 640,
         "h": 850,
         "alt": "Biało-złota girlanda z balonów na okrągłym stelażu z tiulem na komunię",
-        "icon": "i-chalice",
-        "title": "Komunie",
-        "text": "Elegancja w bieli i złocie, w stylu dopasowanym do sali."
+        "icon": "i-garland",
+        "title": "Dekoracje balonowe",
+        "text": "Fotościanki stworzone na imprezy okolicznościowe - chrzest, komunie i wesele."
       },
       {
         "key": "urodziny",
@@ -76,17 +76,17 @@
         "alt": "Ścianka z cekinów i balony w czerni oraz srebrze na 40. urodziny",
         "icon": "i-cake",
         "title": "Urodziny",
-        "text": "Od roczku po jubileusz – z balonowymi cyframi i efektem „wow”."
+        "text": "Od roczku po jubileusz – z balonowymi cyframi i efektem „wow”. Animacje dla dzieci."
       },
       {
-        "key": "inne",
-        "img": "g11",
-        "w": 640,
-        "h": 832,
-        "alt": "Niebiesko-złoty łuk balonowy nad wejściem do sklepu",
-        "icon": "i-sparkles",
-        "title": "Inne okazje",
-        "text": "Wesela, otwarcia lokali, sylwester, eventy plenerowe i firmowe."
+        "key": "upominki",
+        "img": "g34",
+        "w": 556,
+        "h": 960,
+        "alt": "Przezroczysty balon w kształcie balonu na ogrzane powietrze z prezentem w pudełku",
+        "icon": "i-balloon",
+        "title": "Balony i upominki",
+        "text": "Balony z helem, boxy z balonem i spersonalizowane upominki."
       }
     ]
   },
@@ -96,7 +96,7 @@
     "items": [
       {
         "id": "g14",
-        "cat": "komunie",
+        "cat": "dekoracje",
         "cap": "Komunia – okrągła ścianka",
         "alt": "Okrągła ścianka z balonów w bieli i złocie z kielichem i gołębiem na komunię",
         "w": 640,
@@ -120,7 +120,7 @@
       },
       {
         "id": "g17",
-        "cat": "chrzciny",
+        "cat": "dekoracje",
         "cap": "Chrzciny – błękit, biel i srebro",
         "alt": "Girlanda z balonów w bieli, błękicie i srebrze przy tablicy z napisem Chrzest Święty",
         "w": 640,
@@ -136,7 +136,7 @@
       },
       {
         "id": "g21",
-        "cat": "inne",
+        "cat": "eventy",
         "cap": "Biało-złota girlanda",
         "alt": "Biało-złota girlanda z balonów i beżowym tiulem na okrągłej ściance",
         "w": 640,
@@ -152,7 +152,7 @@
       },
       {
         "id": "g39",
-        "cat": "komunie",
+        "cat": "dekoracje",
         "cap": "Komunia – słup balonowy",
         "alt": "Słup z balonów w bieli, oliwkowej zieleni i złocie z kielichem komunijnym",
         "w": 570,
@@ -168,7 +168,7 @@
       },
       {
         "id": "g11",
-        "cat": "inne",
+        "cat": "eventy",
         "cap": "Otwarcie sklepu",
         "alt": "Niebiesko-złoty łuk z balonów nad wejściem do sklepu",
         "w": 640,
@@ -176,7 +176,7 @@
       },
       {
         "id": "g22",
-        "cat": "chrzciny",
+        "cat": "dekoracje",
         "cap": "Chrzest – światło i róż",
         "alt": "Różowo-biała girlanda z balonów z podświetleniem LED i napisem Chrzest Święty",
         "w": 601,
@@ -192,7 +192,7 @@
       },
       {
         "id": "g24",
-        "cat": "komunie",
+        "cat": "dekoracje",
         "cap": "Komunia – girlanda z tiulem",
         "alt": "Biało-złota girlanda z balonów na okrągłym stelażu z białym tiulem",
         "w": 640,
@@ -200,7 +200,7 @@
       },
       {
         "id": "g35",
-        "cat": "komunie",
+        "cat": "dekoracje",
         "cap": "Komunia – zieleń i złoto",
         "alt": "Złote i oliwkowe bukiety balonów na stelażu z kielichem przy stole komunijnym",
         "w": 640,
@@ -208,7 +208,7 @@
       },
       {
         "id": "g36",
-        "cat": "chrzciny",
+        "cat": "dekoracje",
         "cap": "Chrzciny – błękitne serca",
         "alt": "Błękitne i białe balony z helem oraz foliowe serce nad stołem na chrzciny",
         "w": 621,
@@ -224,7 +224,7 @@
       },
       {
         "id": "g3",
-        "cat": "inne",
+        "cat": "eventy",
         "cap": "Sylwester",
         "alt": "Sylwestrowa dekoracja sceny z czerwoną kurtyną, czarno-złotymi balonami i napisem 2027",
         "w": 640,
@@ -272,7 +272,7 @@
       },
       {
         "id": "g12",
-        "cat": "inne",
+        "cat": "eventy",
         "cap": "Łuk na imprezę plenerową",
         "alt": "Kolorowy łuk z balonów nad wejściem na imprezę plenerową w parku",
         "w": 640,
@@ -280,7 +280,7 @@
       },
       {
         "id": "g4",
-        "cat": "inne",
+        "cat": "eventy",
         "cap": "Choinki z balonów",
         "alt": "Choinki z balonów w granacie i zieleni ze złotymi gwiazdami oraz ozdobne bombki",
         "w": 640,
@@ -288,7 +288,7 @@
       },
       {
         "id": "g13",
-        "cat": "urodziny",
+        "cat": "upominki",
         "cap": "Rakieta z balonów",
         "alt": "Balon foliowy w kształcie rakiety z bukietem granatowych balonów i złotym frędzlem",
         "w": 473,
@@ -296,7 +296,7 @@
       },
       {
         "id": "g34",
-        "cat": "urodziny",
+        "cat": "upominki",
         "cap": "Balon-niespodzianka",
         "alt": "Przezroczysty balon w kształcie balonu na ogrzane powietrze z prezentem w pudełku",
         "w": 556,
@@ -304,7 +304,7 @@
       },
       {
         "id": "g5",
-        "cat": "urodziny",
+        "cat": "upominki",
         "cap": "Psi Patrol",
         "alt": "Balon cyfra 3 i balon Psi Patrol w pudle niespodziance na urodziny dziecka",
         "w": 640,
@@ -328,7 +328,7 @@
       },
       {
         "id": "g1",
-        "cat": "urodziny",
+        "cat": "upominki",
         "cap": "Jednorożec",
         "alt": "Foliowy balon jednorożec w kolorowym pudle niespodziance",
         "w": 627,
@@ -344,7 +344,7 @@
       },
       {
         "id": "g18",
-        "cat": "inne",
+        "cat": "eventy",
         "cap": "Studniówka",
         "alt": "Złota ścianka z cekinów i słupy z balonów w różu i czerni na studniówkę",
         "w": 640,
@@ -352,7 +352,7 @@
       },
       {
         "id": "g8",
-        "cat": "inne",
+        "cat": "eventy",
         "cap": "Impreza w namiocie",
         "alt": "Dekoracja z balonów w zieleni i żółci przy długim stole w namiocie",
         "w": 640,
@@ -360,7 +360,7 @@
       },
       {
         "id": "g9",
-        "cat": "inne",
+        "cat": "eventy",
         "cap": "Dekoracja sali",
         "alt": "Białe i zielone balony oraz dekoracje przy stołach w jasnej sali",
         "w": 640,
@@ -368,7 +368,7 @@
       },
       {
         "id": "g23",
-        "cat": "komunie",
+        "cat": "dekoracje",
         "cap": "Balony nad stołem",
         "alt": "Elegancka sala ze stołem i balonami z helem w bieli oraz złocie",
         "w": 629,
@@ -376,7 +376,7 @@
       },
       {
         "id": "g28",
-        "cat": "komunie",
+        "cat": "dekoracje",
         "cap": "Złoto-zielona kompozycja",
         "alt": "Kompozycja ze złotych, zielonych i białych balonów na złotym stojaku przy stole gości",
         "w": 640,
@@ -384,7 +384,7 @@
       },
       {
         "id": "g40",
-        "cat": "komunie",
+        "cat": "dekoracje",
         "cap": "Komunia – bukiety z helem",
         "alt": "Białe balony z konfetti i girlanda ze złotymi akcentami na komunię",
         "w": 640,
@@ -398,13 +398,14 @@
     "items": [
       {
         "icon": "balloon",
-        "title": "Bukiet z helem",
+        "title": "Balon z helem/ Bukiet helowy",
         "from": true,
-        "amount": "80 zł",
+        "amount": "25 zł",
         "features": [
-          "Balony lateksowe lub foliowe",
-          "Kolory dobrane do okazji",
-          "Idealny na stół lub wejście"
+          "Balony foliowe",
+          "Balony klasyczne",
+          "Kolorowe bukiety dobrane do okazji",
+          "Balonowe kompozycje na stół"
         ],
         "deco": "Bukiety z helem",
         "button": "Wyceń bukiet",
@@ -412,58 +413,52 @@
       },
       {
         "icon": "garland",
-        "title": "Girlanda z balonów",
+        "title": "Dekoracje balonowe",
         "from": true,
         "amount": "450 zł",
         "features": [
-          "Organiczna, różnej wielkości balony",
-          "Dopasowana do wnętrza",
-          "Chrzciny, komunie, urodziny"
+          "Girlanda organiczna z balonami",
+          "Girlanda klasyczna",
+          "Łuk/ brama balonowa",
+          "Dekoracja balonowa na sztaludze",
+          "Dekoracje w plenerze jako tło do zdjęć",
+          "Montaż i demontaż na miejscu"
         ],
         "deco": "Girlanda",
         "button": "Wyceń girlandę",
         "featured": true
       },
       {
-        "icon": "heart",
-        "title": "Łuk balonowy",
+        "icon": "image-plus",
+        "title": "Balonowe tło/ fotościanka",
         "from": true,
-        "amount": "350 zł",
+        "amount": "650 zł",
         "features": [
-          "Wejście, wyjście, tło do zdjęć",
-          "Do wnętrz i na zewnątrz",
-          "Montaż na miejscu"
+          "Napisy, cyfry i oświetlenie LED",
+          "Tło tematyczne dopasowane do okazji",
+          "Gotowe tło do zdjęć na urodziny",
+          "Dekoracje z efektem „wow”",
+          "Montaż i demontaż na miejscu"
         ],
-        "deco": "Łuk",
-        "button": "Wyceń łuk",
+        "deco": "Ścianka / tło do zdjęć",
+        "button": "Wyceń fotościankę",
         "featured": false
       },
       {
         "icon": "sparkles",
-        "title": "Cyfra lub słup balonowy",
+        "title": "Ścianki okolicznościowe",
         "from": true,
-        "amount": "150 zł",
+        "amount": "850 zł",
         "features": [
-          "Cyfry na urodziny i jubileusze",
-          "Efektowne słupy i stojaki",
-          "Świetne do zdjęć"
-        ],
-        "deco": "Cyfry i litery",
-        "button": "Wyceń cyfrę",
-        "featured": false
-      },
-      {
-        "icon": "image-plus",
-        "title": "Ścianka okolicznościowa",
-        "from": true,
-        "amount": "650 zł",
-        "features": [
-          "Balony, napisy, ścianki z cekinów",
-          "Neon lub personalizowany napis",
-          "Gotowe tło do zdjęć"
+          "Ścianki modułowe łączone",
+          "Ścianki z cekinów i dodatki dekoracyjne",
+          "Kolorowe portale",
+          "Neony, kwiaty giganty, motyl LED",
+          "Ścianki kameralne z motywem dla chłopca lub dziewczynki",
+          "Dodatki na chrzest, komunię, wesele"
         ],
         "deco": "Ścianka / tło do zdjęć",
-        "button": "Wyceń ściankę",
+        "button": "Wyceń portal",
         "featured": false
       },
       {
@@ -472,12 +467,31 @@
         "from": true,
         "amount": "1200 zł",
         "features": [
-          "Kilka elementów w jednym stylu",
-          "Projekt dopasowany do sali",
-          "Montaż i demontaż"
+          "Kilka elementów w jednym stylu – boho, glamur itp.",
+          "Dekoracja stołów",
+          "Fotościanki, tło, oświetlenie, napisy",
+          "Dekoracje balonowe w plenerze",
+          "Projekt dopasowany do sali, kolorystyka",
+          "Atrakcje i animacje dla dzieci na chrzest, komunię i wesele"
         ],
         "deco": "Pełna oprawa sali",
         "button": "Wyceń oprawę",
+        "featured": false
+      },
+      {
+        "icon": "heart",
+        "title": "Prezentowe boxy i upominki",
+        "from": true,
+        "amount": "25 zł",
+        "features": [
+          "Box z balonem",
+          "Pudło niespodzianka z balonem dla dziecka",
+          "Spersonalizowany upominek",
+          "Fotokubek, kubki z wybraną grafiką",
+          "Balon – postać bajkowa z helem na urodziny dziecka"
+        ],
+        "deco": "Upominki / boxy z balonem",
+        "button": "Wyceń boxa",
         "featured": false
       }
     ],
@@ -553,6 +567,10 @@
     "title": "Najczęstsze pytania",
     "items": [
       {
+        "q": "Na jakie okazje wykonujesz dekoracje balonowe?",
+        "a": "Realizuję eventy (otwarcia lokali, imprezy plenerowe), dekoracje balonowe i fotościanki na chrzest, komunię i wesele, urodziny – od roczku po jubileusz, także z animacjami dla dzieci – oraz balony z helem, boxy z balonem i spersonalizowane upominki."
+      },
+      {
         "q": "Jak daleko od Tarnobrzegu dojeżdżasz?",
         "a": "Dekoruję w Tarnobrzegu i okolicznych miejscowościach, m.in. w Nowej Dębie, Stalowej Woli, Sandomierzu i Mielcu. Koszt dojazdu poza Tarnobrzeg ustalam indywidualnie przy wycenie."
       },
@@ -562,11 +580,11 @@
       },
       {
         "q": "Ile kosztuje dekoracja z balonów?",
-        "a": "Ceny zaczynają się od 80 zł za bukiet z helem, a girlanda balonowa kosztuje od 450 zł. Ostateczną cenę ustalam po poznaniu daty, miejsca, kolorystyki i inspiracji – wycena jest bezpłatna."
+        "a": "Ceny zaczynają się od 25 zł za balon z helem i upominek, np. ceramiczny kubek z własną grafiką. Girlanda balonowa kosztuje od 450 zł, a ścianka okolicznościowa od 850 zł. Ostateczną cenę ustalam po poznaniu rodzaju imprezy, daty, miejsca, kolorystyki i inspiracji – wycena jest bezpłatna."
       },
       {
         "q": "Czy dekoracja wytrzyma całą imprezę?",
-        "a": "Tak. Girlandy, łuki i ścianki z balonów lateksowych zachowują wygląd przez całą imprezę, a zwykle także przez kolejne dni. Balony lateksowe z helem unoszą się kilkanaście godzin, a foliowe znacznie dłużej."
+        "a": "Tak. Girlandy, łuki i ścianki z balonów lateksowych zachowują wygląd przez całą imprezę, a także przez kolejne dni. Balony lateksowe z helem unoszą się kilkanaście godzin, a balony foliowe znacznie dłużej – nawet tydzień."
       },
       {
         "q": "Czy dekorację montujesz i demontujesz?",

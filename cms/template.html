@@ -144,10 +144,10 @@
 
         <div class="filters" role="group" aria-label="Filtruj realizacje według okazji">
           <button type="button" class="filter" data-filter="all" aria-pressed="true">Wszystkie</button>
-          <button type="button" class="filter" data-filter="chrzciny" aria-pressed="false">Chrzciny</button>
-          <button type="button" class="filter" data-filter="komunie" aria-pressed="false">Komunie</button>
+          <button type="button" class="filter" data-filter="eventy" aria-pressed="false">Eventy</button>
+          <button type="button" class="filter" data-filter="dekoracje" aria-pressed="false">Dekoracje balonowe</button>
           <button type="button" class="filter" data-filter="urodziny" aria-pressed="false">Urodziny</button>
-          <button type="button" class="filter" data-filter="inne" aria-pressed="false">Pozostałe</button>
+          <button type="button" class="filter" data-filter="upominki" aria-pressed="false">Balony i upominki</button>
         </div>
 
         <ul class="gallery" id="gallery">
@@ -273,12 +273,13 @@
                   <svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#i-balloon"/></svg>
                   <select class="select" id="f-okazja" name="okazja" required aria-describedby="err-okazja">
                     <option value="">Wybierz okazję…</option>
+                    <option>Event / otwarcie lokalu</option>
                     <option>Chrzciny</option>
                     <option>Komunia Święta</option>
+                    <option>Wesele / rocznica</option>
                     <option>Urodziny / roczek</option>
                     <option>Osiemnastka / jubileusz</option>
-                    <option>Wesele / rocznica</option>
-                    <option>Otwarcie lokalu / event firmowy</option>
+                    <option>Balony z helem / upominki</option>
                     <option>Inna okazja</option>
                   </select>
                 </div>
@@ -317,6 +318,8 @@
                   <label class="chip"><input type="checkbox" name="dekoracje[]" value="Bukiety z helem"><span>Bukiety z helem</span></label>
                   <label class="chip"><input type="checkbox" name="dekoracje[]" value="Cyfry i litery"><span>Cyfry i litery</span></label>
                   <label class="chip"><input type="checkbox" name="dekoracje[]" value="Pełna oprawa sali"><span>Pełna oprawa sali</span></label>
+                  <label class="chip"><input type="checkbox" name="dekoracje[]" value="Upominki / boxy z balonem"><span>Upominki / boxy</span></label>
+                  <label class="chip"><input type="checkbox" name="dekoracje[]" value="Animacje dla dzieci"><span>Animacje dla dzieci</span></label>
                   <label class="chip"><input type="checkbox" name="dekoracje[]" value="Nie wiem – proszę o doradztwo"><span>Doradź mi</span></label>
                 </div>
               </fieldset>
@@ -456,7 +459,7 @@
             <img src="img/web/logo-112.webp" width="52" height="52" loading="lazy" alt="">
             <span class="brand__text"><span class="brand__name">Jaku</span><span class="brand__sub">Dekoracje balonowe</span></span>
           </a>
-          <p>Dekoracje z balonów na chrzciny, komunie, urodziny i inne wyjątkowe okazje. Tarnobrzeg i okolice.</p>
+          <p>Eventy, dekoracje balonowe na chrzest, komunię i wesele, urodziny oraz balony i upominki. Tarnobrzeg i okolice.</p>
         </div>
         <nav aria-label="Nawigacja w stopce">
           <h3>Na skróty</h3>

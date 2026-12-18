@@ -210,6 +210,18 @@ function cms_ld_json(array $c): string
         $business['makesOffer'] = $offers;
     }
 
+    // Główne usługi (kafelki „Okazje”) jako katalog oferty – pomaga wyszukiwarkom i asystentom AI dopasować firmę do zapytania
+    $catalog = [];
+    foreach ($c['occasions']['items'] as $o) {
+        $catalog[] = [
+            '@type' => 'Offer',
+            'itemOffered' => ['@type' => 'Service', 'name' => $o['title'], 'description' => $o['text']],
+        ];
+    }
+    if ($catalog) {
+        $business['hasOfferCatalog'] = ['@type' => 'OfferCatalog', 'name' => 'Oferta – ' . $c['site']['name'], 'itemListElement' => $catalog];
+    }
+
     $faq = array_map(static fn($f) => [
         '@type' => 'Question',
         'name' => $f['q'],

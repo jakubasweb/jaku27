@@ -109,8 +109,8 @@ $link        = clean($_POST['inspiracja_link'] ?? '', 300);
 if ($link !== '' && !preg_match('#^https?://#i', $link)) { $link = 'https://' . $link; }
 $zgoda       = ($_POST['zgoda'] ?? '') === 'tak';
 
-$okazje = ['Chrzciny', 'Komunia Święta', 'Urodziny / roczek', 'Osiemnastka / jubileusz', 'Wesele / rocznica', 'Otwarcie lokalu / event firmowy', 'Inna okazja'];
-$dekoracjeDozwolone = ['Girlanda', 'Ścianka / tło do zdjęć', 'Łuk', 'Bukiety z helem', 'Cyfry i litery', 'Pełna oprawa sali', 'Nie wiem – proszę o doradztwo'];
+$okazje = ['Event / otwarcie lokalu', 'Chrzciny', 'Komunia Święta', 'Wesele / rocznica', 'Urodziny / roczek', 'Osiemnastka / jubileusz', 'Balony z helem / upominki', 'Inna okazja'];
+$dekoracjeDozwolone = ['Girlanda', 'Ścianka / tło do zdjęć', 'Łuk', 'Bukiety z helem', 'Cyfry i litery', 'Pełna oprawa sali', 'Upominki / boxy z balonem', 'Animacje dla dzieci', 'Nie wiem – proszę o doradztwo'];
 
 $dekoracje = [];
 foreach ((array) ($_POST['dekoracje'] ?? []) as $d) {

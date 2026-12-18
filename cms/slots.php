@@ -161,6 +161,20 @@ function cms_content_migrate(array $c): array
             unset($c['occasions']['items'][$i]['img'], $c['occasions']['items'][$i]['w'], $c['occasions']['items'][$i]['h'], $c['occasions']['items'][$i]['alt']);
         }
     }
+    // Oferta: eventy / dekoracje balonowe / urodziny / balony i upominki (wcześniej: chrzciny / komunie / urodziny / inne)
+    $legacy = ['chrzciny' => 'dekoracje', 'komunie' => 'dekoracje', 'inne' => 'eventy'];
+    foreach ((array) ($c['gallery']['items'] ?? []) as $i => $item) {
+        if (is_array($item) && isset($legacy[$item['cat'] ?? ''])) {
+            $c['gallery']['items'][$i]['cat'] = $legacy[$item['cat']];
+        }
+    }
+    $tileKeys = ['eventy', 'dekoracje', 'urodziny', 'upominki'];
+    $tiles = (array) ($c['occasions']['items'] ?? []);
+    if (count($tiles) === count($tileKeys) && array_intersect(array_column($tiles, 'key'), ['chrzciny', 'komunie', 'inne'])) {
+        foreach (array_keys($tiles) as $pos => $i) {
+            $c['occasions']['items'][$i]['key'] = $tileKeys[$pos];
+        }
+    }
     return $c;
 }
 
