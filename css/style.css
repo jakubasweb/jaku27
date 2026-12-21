@@ -183,11 +183,12 @@ button{cursor:pointer}
 .occasion__body{padding:1.4rem}
 .occasion__icon{display:grid;place-items:center;width:48px;height:48px;margin-bottom:.8rem;border-radius:50%;background:rgba(255,255,255,.95);color:var(--purple)}
 .occasion h3{color:#fff;font-size:1.45rem;margin-bottom:.3em}
-.occasion p{margin:0 0 .8rem;font-size:.98rem;line-height:1.5;min-height:4.5em;opacity:.95}
+.occasion p{margin:0 0 .8rem;font-size:.98rem;line-height:1.5;min-height:6em;opacity:.95}
 .occasion__more{display:inline-flex;align-items:center;gap:.4rem;font-weight:800;font-size:.95rem}
 .occasion__more .icon{width:1.1em;height:1.1em;transition:transform .2s}
 .occasion:hover .occasion__more .icon{transform:translateX(4px)}
 @media (max-width:1080px){.occasions{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1081px) and (max-width:1180px),(min-width:561px) and (max-width:600px){.occasion h3{min-height:2.3em}}
 @media (max-width:560px){.occasions{grid-template-columns:1fr}.occasion{min-height:340px}}
 
 /* ---------- Portfolio ---------- */
