@@ -248,7 +248,9 @@ button{cursor:pointer}
 .price__amount strong{font-size:2.3rem;font-weight:700;line-height:1}
 .price__list{list-style:none;margin:0 0 1.5rem;display:grid;gap:.5rem;color:var(--ink-soft);font-size:.98rem}
 .price__list li{display:flex;gap:.6rem;align-items:flex-start}
-.price__list .icon{width:1.1em;height:1.1em;margin-top:.3em;color:var(--purple)}
+.price__list .icon{flex:none;width:1.1em;height:1.1em;margin-top:.3em;color:var(--purple)}
+.price__dots{flex:1 1 .8rem;min-width:.8rem;height:1.3em;border-bottom:2px dotted rgba(91,61,158,.35)}
+.price__value{flex:none;font-weight:700;color:var(--ink);white-space:nowrap}
 .price .btn{margin-top:auto}
 .prices__note{max-width:720px;margin:2rem auto 0;text-align:center;color:var(--ink-soft);font-size:.95rem}
 @media (max-width:1000px){.prices{grid-template-columns:repeat(2,1fr)}}

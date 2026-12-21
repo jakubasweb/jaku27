@@ -190,8 +190,8 @@
             <h3>{{title}}</h3>
             <p class="price__amount">{{#if from}}<small>od</small>{{/if}}<strong>{{amount}}</strong></p>
             <ul class="price__list">
-{{#each features}}
-              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#i-check"/></svg>{{this}}</li>
+{{#each rows}}
+              <li><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#i-check"/></svg><span class="price__label">{{label}}</span>{{#if value}}<span class="price__dots" aria-hidden="true"></span><span class="price__value">{{value}}</span>{{/if}}</li>
 {{/each}}
             </ul>
             <a class="btn {{#if featured}}btn--primary{{/if}}{{#unless featured}}btn--ghost{{/unless}}" href="#wycena"{{#if deco}} data-deco="{{deco}}"{{/if}}>{{button}}</a>

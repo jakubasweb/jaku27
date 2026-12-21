@@ -238,6 +238,24 @@ function cms_ld_json(array $c): string
     return json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_HEX_TAG | JSON_HEX_AMP | JSON_THROW_ON_ERROR);
 }
 
+/**
+ * Pozycje cennika z kropkami prowadzącymi („Girlanda klasyczna......od 250 zł”) dzielimy na nazwę i cenę,
+ * żeby CSS wyrównał ceny do prawej krawędzi. Treść w CMS pozostaje bez zmian.
+ */
+function cms_price_rows(array $features): array
+{
+    $rows = [];
+    foreach ($features as $f) {
+        $f = (string) $f;
+        if (preg_match('/^(.*?\S)\s*\.{3,}\s*(\S.*)$/u', $f, $m)) {
+            $rows[] = ['label' => $m[1], 'value' => $m[2]];
+        } else {
+            $rows[] = ['label' => $f, 'value' => ''];
+        }
+    }
+    return $rows;
+}
+
 function cms_render_html(array $content): string
 {
     $tpl = @file_get_contents(__DIR__ . '/template.html');
@@ -246,6 +264,9 @@ function cms_render_html(array $content): string
     }
     $content = cms_images_resolve(cms_content_migrate($content));
     $content['contact']['tel'] = cms_phone_tel((string) $content['contact']['phone']);
+    foreach ($content['prices']['items'] as $i => $p) {
+        $content['prices']['items'][$i]['rows'] = cms_price_rows((array) ($p['features'] ?? []));
+    }
     $html = cms_tpl_render(cms_tpl_parse($tpl), [$content], ['ld_json' => cms_ld_json($content)]);
 
     if (!str_contains($html, '</html>') || str_contains($html, '{{')) {
