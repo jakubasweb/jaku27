@@ -5,15 +5,15 @@
  */
 declare(strict_types=1);
 
-// Zgodne z kafelkami „Okazje” i przyciskami filtrów w cms/template.html
+// Zgodne z przyciskami filtrów w cms/template.html
 const CMS_CATEGORIES = [
-    'eventy'    => 'Eventy',
-    'dekoracje' => 'Dekoracje balonowe (chrzest, komunia, wesele)',
-    'urodziny'  => 'Urodziny',
-    'upominki'  => 'Balony i upominki',
+    'chrzciny' => 'Chrzciny',
+    'komunie'  => 'Komunie',
+    'urodziny' => 'Urodziny',
+    'inne'     => 'Pozostałe',
 ];
 
-const CMS_CATEGORY_DEFAULT = 'dekoracje';
+const CMS_CATEGORY_DEFAULT = 'inne';
 
 const CMS_PRICE_ICONS = [
     'balloon'    => 'Balon',

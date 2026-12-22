@@ -161,18 +161,24 @@ function cms_content_migrate(array $c): array
             unset($c['occasions']['items'][$i]['img'], $c['occasions']['items'][$i]['w'], $c['occasions']['items'][$i]['h'], $c['occasions']['items'][$i]['alt']);
         }
     }
-    // Oferta: eventy / dekoracje balonowe / urodziny / balony i upominki (wcześniej: chrzciny / komunie / urodziny / inne)
-    $legacy = ['chrzciny' => 'dekoracje', 'komunie' => 'dekoracje', 'inne' => 'eventy'];
+    // Powrót do filtrów chrzciny / komunie / urodziny / inne z zapisów o podziale eventy / dekoracje / upominki
+    $dekoracje = array_fill_keys(['g17', 'g22', 'g36'], 'chrzciny')
+        + array_fill_keys(['g14', 'g23', 'g24', 'g28', 'g35', 'g39', 'g40'], 'komunie');
     foreach ((array) ($c['gallery']['items'] ?? []) as $i => $item) {
-        if (is_array($item) && isset($legacy[$item['cat'] ?? ''])) {
-            $c['gallery']['items'][$i]['cat'] = $legacy[$item['cat']];
+        $cat = is_array($item) ? ($item['cat'] ?? '') : '';
+        if ($cat === 'eventy') {
+            $c['gallery']['items'][$i]['cat'] = 'inne';
+        } elseif ($cat === 'upominki') {
+            $c['gallery']['items'][$i]['cat'] = 'urodziny';
+        } elseif ($cat === 'dekoracje') {
+            $c['gallery']['items'][$i]['cat'] = $dekoracje[$item['id'] ?? ''] ?? 'inne';
         }
     }
-    $tileKeys = ['eventy', 'dekoracje', 'urodziny', 'upominki'];
-    $tiles = (array) ($c['occasions']['items'] ?? []);
-    if (count($tiles) === count($tileKeys) && array_intersect(array_column($tiles, 'key'), ['chrzciny', 'komunie', 'inne'])) {
-        foreach (array_keys($tiles) as $pos => $i) {
-            $c['occasions']['items'][$i]['key'] = $tileKeys[$pos];
+    // „key” kafelka okazji to filtr galerii otwierany po kliknięciu
+    $tileFilters = ['eventy' => 'inne', 'dekoracje' => 'all', 'upominki' => 'urodziny'];
+    foreach ((array) ($c['occasions']['items'] ?? []) as $i => $item) {
+        if (is_array($item) && isset($tileFilters[$item['key'] ?? ''])) {
+            $c['occasions']['items'][$i]['key'] = $tileFilters[$item['key']];
         }
     }
     return $c;

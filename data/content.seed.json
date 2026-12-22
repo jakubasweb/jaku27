@@ -49,7 +49,7 @@
     "lead": "Każda uroczystość ma swój klimat. Dobieram formę, kolory i skalę dekoracji tak, aby podkreślić to, co dla Ciebie najważniejsze.",
     "items": [
       {
-        "key": "eventy",
+        "key": "inne",
         "img": "g11",
         "w": 640,
         "h": 832,
@@ -59,7 +59,7 @@
         "text": "Balonowe girlandy/ łuki na otwarcia lokali, eventy plenerowe."
       },
       {
-        "key": "dekoracje",
+        "key": "all",
         "img": "g24",
         "w": 640,
         "h": 850,
@@ -79,7 +79,7 @@
         "text": "Od roczku po jubileusz – z balonowymi cyframi i efektem „wow”. Animacje dla dzieci."
       },
       {
-        "key": "upominki",
+        "key": "urodziny",
         "img": "g34",
         "w": 556,
         "h": 960,
@@ -96,7 +96,7 @@
     "items": [
       {
         "id": "g14",
-        "cat": "dekoracje",
+        "cat": "komunie",
         "cap": "Komunia – okrągła ścianka",
         "alt": "Okrągła ścianka z balonów w bieli i złocie z kielichem i gołębiem na komunię",
         "w": 640,
@@ -120,7 +120,7 @@
       },
       {
         "id": "g17",
-        "cat": "dekoracje",
+        "cat": "chrzciny",
         "cap": "Chrzciny – błękit, biel i srebro",
         "alt": "Girlanda z balonów w bieli, błękicie i srebrze przy tablicy z napisem Chrzest Święty",
         "w": 640,
@@ -136,7 +136,7 @@
       },
       {
         "id": "g21",
-        "cat": "eventy",
+        "cat": "inne",
         "cap": "Biało-złota girlanda",
         "alt": "Biało-złota girlanda z balonów i beżowym tiulem na okrągłej ściance",
         "w": 640,
@@ -152,7 +152,7 @@
       },
       {
         "id": "g39",
-        "cat": "dekoracje",
+        "cat": "komunie",
         "cap": "Komunia – słup balonowy",
         "alt": "Słup z balonów w bieli, oliwkowej zieleni i złocie z kielichem komunijnym",
         "w": 570,
@@ -168,7 +168,7 @@
       },
       {
         "id": "g11",
-        "cat": "eventy",
+        "cat": "inne",
         "cap": "Otwarcie sklepu",
         "alt": "Niebiesko-złoty łuk z balonów nad wejściem do sklepu",
         "w": 640,
@@ -176,7 +176,7 @@
       },
       {
         "id": "g22",
-        "cat": "dekoracje",
+        "cat": "chrzciny",
         "cap": "Chrzest – światło i róż",
         "alt": "Różowo-biała girlanda z balonów z podświetleniem LED i napisem Chrzest Święty",
         "w": 601,
@@ -192,7 +192,7 @@
       },
       {
         "id": "g24",
-        "cat": "dekoracje",
+        "cat": "komunie",
         "cap": "Komunia – girlanda z tiulem",
         "alt": "Biało-złota girlanda z balonów na okrągłym stelażu z białym tiulem",
         "w": 640,
@@ -200,7 +200,7 @@
       },
       {
         "id": "g35",
-        "cat": "dekoracje",
+        "cat": "komunie",
         "cap": "Komunia – zieleń i złoto",
         "alt": "Złote i oliwkowe bukiety balonów na stelażu z kielichem przy stole komunijnym",
         "w": 640,
@@ -208,7 +208,7 @@
       },
       {
         "id": "g36",
-        "cat": "dekoracje",
+        "cat": "chrzciny",
         "cap": "Chrzciny – błękitne serca",
         "alt": "Błękitne i białe balony z helem oraz foliowe serce nad stołem na chrzciny",
         "w": 621,
@@ -224,7 +224,7 @@
       },
       {
         "id": "g3",
-        "cat": "eventy",
+        "cat": "inne",
         "cap": "Sylwester",
         "alt": "Sylwestrowa dekoracja sceny z czerwoną kurtyną, czarno-złotymi balonami i napisem 2027",
         "w": 640,
@@ -272,7 +272,7 @@
       },
       {
         "id": "g12",
-        "cat": "eventy",
+        "cat": "inne",
         "cap": "Łuk na imprezę plenerową",
         "alt": "Kolorowy łuk z balonów nad wejściem na imprezę plenerową w parku",
         "w": 640,
@@ -280,7 +280,7 @@
       },
       {
         "id": "g4",
-        "cat": "eventy",
+        "cat": "inne",
         "cap": "Choinki z balonów",
         "alt": "Choinki z balonów w granacie i zieleni ze złotymi gwiazdami oraz ozdobne bombki",
         "w": 640,
@@ -288,7 +288,7 @@
       },
       {
         "id": "g13",
-        "cat": "upominki",
+        "cat": "urodziny",
         "cap": "Rakieta z balonów",
         "alt": "Balon foliowy w kształcie rakiety z bukietem granatowych balonów i złotym frędzlem",
         "w": 473,
@@ -296,7 +296,7 @@
       },
       {
         "id": "g34",
-        "cat": "upominki",
+        "cat": "urodziny",
         "cap": "Balon-niespodzianka",
         "alt": "Przezroczysty balon w kształcie balonu na ogrzane powietrze z prezentem w pudełku",
         "w": 556,
@@ -304,7 +304,7 @@
       },
       {
         "id": "g5",
-        "cat": "upominki",
+        "cat": "urodziny",
         "cap": "Psi Patrol",
         "alt": "Balon cyfra 3 i balon Psi Patrol w pudle niespodziance na urodziny dziecka",
         "w": 640,
@@ -328,7 +328,7 @@
       },
       {
         "id": "g1",
-        "cat": "upominki",
+        "cat": "urodziny",
         "cap": "Jednorożec",
         "alt": "Foliowy balon jednorożec w kolorowym pudle niespodziance",
         "w": 627,
@@ -344,7 +344,7 @@
       },
       {
         "id": "g18",
-        "cat": "eventy",
+        "cat": "inne",
         "cap": "Studniówka",
         "alt": "Złota ścianka z cekinów i słupy z balonów w różu i czerni na studniówkę",
         "w": 640,
@@ -352,7 +352,7 @@
       },
       {
         "id": "g8",
-        "cat": "eventy",
+        "cat": "inne",
         "cap": "Impreza w namiocie",
         "alt": "Dekoracja z balonów w zieleni i żółci przy długim stole w namiocie",
         "w": 640,
@@ -360,7 +360,7 @@
       },
       {
         "id": "g9",
-        "cat": "eventy",
+        "cat": "inne",
         "cap": "Dekoracja sali",
         "alt": "Białe i zielone balony oraz dekoracje przy stołach w jasnej sali",
         "w": 640,
@@ -368,7 +368,7 @@
       },
       {
         "id": "g23",
-        "cat": "dekoracje",
+        "cat": "komunie",
         "cap": "Balony nad stołem",
         "alt": "Elegancka sala ze stołem i balonami z helem w bieli oraz złocie",
         "w": 629,
@@ -376,7 +376,7 @@
       },
       {
         "id": "g28",
-        "cat": "dekoracje",
+        "cat": "komunie",
         "cap": "Złoto-zielona kompozycja",
         "alt": "Kompozycja ze złotych, zielonych i białych balonów na złotym stojaku przy stole gości",
         "w": 640,
@@ -384,7 +384,7 @@
       },
       {
         "id": "g40",
-        "cat": "dekoracje",
+        "cat": "komunie",
         "cap": "Komunia – bukiety z helem",
         "alt": "Białe balony z konfetti i girlanda ze złotymi akcentami na komunię",
         "w": 640,
