@@ -144,6 +144,12 @@ function cms_schema(): array
                 ['path' => 'contact.phone', 'type' => 'text', 'label' => 'Telefon', 'max' => 20, 'validate' => 'phone', 'help' => 'Np. 667 285 016. Zmieni się w całej stronie.'],
                 ['path' => 'contact.email', 'type' => 'text', 'label' => 'E-mail do wyświetlenia na stronie', 'max' => 120, 'validate' => 'email',
                     'help' => 'Uwaga: adres, na który przychodzą zapytania z formularza, ustawia administrator w pliku send.php.'],
+                ['path' => 'contact.facebook', 'type' => 'text', 'label' => 'Adres profilu na Facebooku (opcjonalnie)', 'max' => 200,
+                    'help' => 'Pełny adres, np. https://www.facebook.com/nazwa. Puste pole ukrywa kafelek w sekcji wyceny.'],
+                ['path' => 'contact.messenger', 'type' => 'text', 'label' => 'Link do Messengera (opcjonalnie)', 'max' => 200,
+                    'help' => 'Pełny adres, np. https://m.me/nazwa – nazwa taka jak w adresie strony na Facebooku. Puste pole ukrywa kafelek w sekcji wyceny.'],
+                ['path' => 'contact.whatsapp', 'type' => 'text', 'label' => 'Link do WhatsAppa (opcjonalnie)', 'max' => 200,
+                    'help' => 'Pełny adres, np. https://wa.me/48600123456 (numer z 48, bez spacji). Nie zmienia się razem z polem Telefon. Puste pole ukrywa kafelek w sekcji wyceny.'],
                 ['path' => 'contact.area', 'type' => 'text', 'label' => 'Obszar działania (krótko)', 'max' => 60],
             ], $head('quote', 'Sekcja wyceny – tytuł', 'Sekcja wyceny – wstęp'), $head('cta', 'Końcowe zaproszenie – tytuł', 'Końcowe zaproszenie – tekst'), [
                 ['path' => 'seo.title', 'type' => 'text', 'label' => 'Tytuł strony w Google (do ok. 60 znaków)', 'max' => 120],
