@@ -503,6 +503,9 @@
           <ul class="footer__list">
             <li>Ewa Jakubas</li>
             <li><a href="tel:{{contact.tel}}"><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#i-phone"/></svg>{{contact.phone}}</a></li>
+            {{#if contact.whatsapp}}
+            <li><a href="{{contact.whatsapp}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#i-whatsapp"/></svg>WhatsApp</a></li>
+            {{/if}}
             <li><a href="mailto:{{contact.email}}"><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#i-mail"/></svg>{{contact.email}}</a></li>
             <li><svg class="icon" aria-hidden="true" focusable="false"><use href="img/icons.svg#i-pin"/></svg>{{contact.area}}</li>
           </ul>
